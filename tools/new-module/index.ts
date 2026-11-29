@@ -39,7 +39,7 @@ Every language port provides each function below, named the way its language doe
 
 | Function | Does | JavaScript | PHP |
 | --- | --- | --- | --- |
-| \`${fnName}\` | Placeholder — rename it in spec and code | \`${fnName}(input)\` | TODO |
+| \`${fnName}\` | Placeholder: rename it in spec and code | \`${fnName}(input)\` | TODO |
 
 ## Rules
 

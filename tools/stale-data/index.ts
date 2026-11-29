@@ -39,6 +39,6 @@ if (stale.length === 0) {
     `These entries were last checked before ${cutoffDate}. Re-check each source, then update \`checked:\` (and the value if it changed).\n`,
   );
   for (const entry of stale) {
-    console.log(`- [ ] \`${entry.path}\` — checked ${entry.checked} — ${entry.source}`);
+    console.log(`- [ ] \`${entry.path}\` (checked ${entry.checked}) ${entry.source}`);
   }
 }

@@ -1,4 +1,4 @@
-# 0004 — Number words follow the maintainers' rules where sources disagree
+# 0004: Number words follow the maintainers' rules where sources disagree
 
 - Status: accepted
 - Date: 2026-11-25

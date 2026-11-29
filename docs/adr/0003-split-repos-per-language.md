@@ -1,4 +1,4 @@
-# 0003 — One spec repository, one repository per language
+# 0003: One spec repository, one repository per language
 
 - Status: accepted
 - Date: 2026-11-24

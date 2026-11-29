@@ -15,11 +15,11 @@ volunteers, so every repeated task must be cheap or automated.
 
 One repository, `mdgascar/mdg-utils`, holds:
 
-- `spec/` — the single source of truth: for each module, rules in plain words (`README.md`),
+- `spec/`: the single source of truth: for each module, rules in plain words (`README.md`),
   data with a source and check date per entry (`data.yaml`), a JSON Schema (`schema.json`) and
   language-neutral test vectors (`tests.yaml`). Error codes are shared (`spec/errors.yaml`).
-- `tools/codegen` — turns spec data into native constants per language. Generated files are
-  committed, carry a `GENERATED — edit spec/ instead` header, and CI fails if they drift.
+- `tools/codegen`: turns spec data into native constants per language. Generated files are
+  committed, carry a `GENERATED: edit spec/ instead` header, and CI fails if they drift.
 - One folder per language (`js/`, `php/`, later `python/`), each running every spec vector.
   A port is done when it passes all of them.
 - Tooling at the root, behind one `justfile`.

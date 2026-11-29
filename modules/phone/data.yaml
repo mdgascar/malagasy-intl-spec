@@ -6,7 +6,7 @@ plan:
   internationalPrefix: '00'
   trunkPrefix: '0'
   nationalNumberLength: 9
-  # +261 37 XX XXX XX — operator code, then 2, 3 and 2 digits.
+  # +261 37 XX XXX XX, operator code, then 2, 3 and 2 digits.
   grouping: [2, 2, 3, 2]
   source: https://www.itu.int/dms_pub/itu-t/oth/02/02/T020200007F0002PDFF.pdf
   checked: 2026-11-23
