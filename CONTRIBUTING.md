@@ -41,7 +41,7 @@ Bump [`VERSION`](VERSION) in the PR that changes the spec. Merging `dev` into `m
 
 - **No source, no merge.** An official page, a law or decree, a regulator publication, or a
   recognised dictionary or grammar.
-- Every entry has `checked:` — the date someone last verified it. A monthly job lists entries
+- Every entry has `checked:`, the date someone last verified it. A monthly job lists entries
   older than 12 months.
 - When official sources disagree, keep both in the module README and say which one the data
   follows and why.

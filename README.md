@@ -18,10 +18,10 @@ Spec version: see [`VERSION`](VERSION) · releases are tagged `vX.Y.Z`.
 
 Each folder in [`modules/`](modules) holds:
 
-- `README.md` — rules in plain words, sources, recorded disagreements
-- `data.yaml` — the data, every entry with `source:` and `checked:`
-- `schema.json` — JSON Schema for `data.yaml`
-- `tests.yaml` — shared test vectors (the contract)
+- `README.md`: rules in plain words, sources, recorded disagreements
+- `data.yaml`: the data, every entry with `source:` and `checked:`
+- `schema.json`: JSON Schema for `data.yaml`
+- `tests.yaml`: shared test vectors (the contract)
 
 Error codes shared by every language live in [`errors.yaml`](errors.yaml); the JSON Schemas
 for sources, vectors and errors live in [`schemas/`](schemas).

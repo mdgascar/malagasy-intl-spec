@@ -2,14 +2,14 @@
 
 Reviewed in public each quarter. Each phase ends with something public.
 
-## Now — first release (spec 0.1)
+## Now: first release (spec 0.1)
 
 - [x] `spec/words` and `spec/phone` with sources and shared vectors
 - [x] `@mdgascar/words`, `@mdgascar/phone`, `@mdgascar/utils`
 - [x] Publish 0.1.0 to npm from CI
 - [x] Live demo page
 
-## Next — PHP port and remaining modules
+## Next: PHP port and remaining modules
 
 - [x] Codegen for PHP; `mdg-utils-php` passes the same vectors
 - [x] Split into `mdg-utils-spec`, `mdg-utils-js` and `mdg-utils-php` ([ADR 0003](docs/adr/0003-split-repos-per-language.md))

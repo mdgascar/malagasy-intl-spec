@@ -10,7 +10,7 @@ The project must never depend on one person, so roles, access and decisions are 
 | Triager                      | Label, assign, close duplicates                 | 3+ helpful contributions, invited by a maintainer            |
 | Module / language maintainer | Review and merge in their area (via CODEOWNERS) | Sustained quality work in that area, approved by maintainers |
 | Core maintainer              | Release, change governance, manage the org      | Approved by existing core maintainers                        |
-| Founder / lead               | Final call on deadlocks and project direction   | —                                                            |
+| Founder / lead               | Final call on deadlocks and project direction   | none                                                         |
 
 ## Decisions
 
