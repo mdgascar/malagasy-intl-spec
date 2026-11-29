@@ -1,20 +1,20 @@
-# mdg-utils-spec
+# malagasy-intl-spec
 
-The shared contract behind mdg-utils: Malagasy data with official sources, and the test
+The shared contract behind malagasy-intl: Malagasy data with official sources, and the test
 vectors every language port must pass.
 
-[![CI](https://github.com/mdgascar/mdg-utils-spec/actions/workflows/ci.yml/badge.svg)](https://github.com/mdgascar/mdg-utils-spec/actions/workflows/ci.yml)
+[![CI](https://github.com/mdgascar/malagasy-intl-spec/actions/workflows/ci.yml/badge.svg)](https://github.com/mdgascar/malagasy-intl-spec/actions/workflows/ci.yml)
 
 Spec version: see [`VERSION`](VERSION) · releases are tagged `vX.Y.Z`.
 
 ## Modules
 
-| Module                             | What it does                                                        |
-| ---------------------------------- | ------------------------------------------------------------------- |
-| [words](modules/words/README.md)   | `21` → `iraika amby roapolo` and back, ordinals (`fahatelo`)        |
-| [phone](modules/phone/README.md)   | Parse, validate and format `+261` mobile and fixed numbers          |
-| [ariary](modules/ariary/README.md) | `1500` → `Ar 1 500`, parse, words, FMG                              |
-| [date](modules/date/README.md)     | `2026-11-23` → `23 Novambra 2026` and back, month and weekday names |
+| Module                                  | What it does                                                        |
+| --------------------------------------- | ------------------------------------------------------------------- |
+| [words](modules/number-words/README.md) | `21` → `iraika amby roapolo` and back, ordinals (`fahatelo`)        |
+| [phone](modules/phone-number/README.md) | Parse, validate and format `+261` mobile and fixed numbers          |
+| [ariary](modules/ariary/README.md)      | `1500` → `Ar 1 500`, parse, words, FMG                              |
+| [date](modules/date-time/README.md)     | `2026-11-23` → `23 Novambra 2026` and back, month and weekday names |
 
 Each folder in [`modules/`](modules) holds:
 
@@ -38,23 +38,23 @@ docs/adr/            architecture decisions
 ## Implementations
 
 Docs for every module, and a playground that runs each port live in the browser:
-**[mdgascar.github.io/mdg-utils-docs](https://mdgascar.github.io/mdg-utils-docs/)**.
+**[mdgascar.github.io/malagasy-intl-docs](https://mdgascar.github.io/malagasy-intl-docs/)**.
 
-| Language   | Repository                                                 | Package                           |
-| ---------- | ---------------------------------------------------------- | --------------------------------- |
-| JavaScript | [mdg-utils-js](https://github.com/mdgascar/mdg-utils-js)   | `@mdgascar/*` on npm              |
-| PHP        | [mdg-utils-php](https://github.com/mdgascar/mdg-utils-php) | `mdgascar/mdg-utils` on Packagist |
+| Language   | Repository                                                         | Package                               |
+| ---------- | ------------------------------------------------------------------ | ------------------------------------- |
+| JavaScript | [malagasy-intl-js](https://github.com/mdgascar/malagasy-intl-js)   | `@mdgascar/*` on npm                  |
+| PHP        | [malagasy-intl-php](https://github.com/mdgascar/malagasy-intl-php) | `mdgascar/malagasy-intl` on Packagist |
 
 Each implementation includes this repository as a git submodule at `spec/`, pinned to a
 spec commit. A port is done when it passes every vector. Want another language? Open a
-[new-language issue](https://github.com/mdgascar/mdg-utils-spec/issues/new/choose).
+[new-language issue](https://github.com/mdgascar/malagasy-intl-spec/issues/new/choose).
 
 Why this layout: [ADR 0003](docs/adr/0003-split-repos-per-language.md).
 
 ## Known bugs
 
 Bugs found in the spec or its data, and what became of them. Report a new one in an
-[issue](https://github.com/mdgascar/mdg-utils-spec/issues/new/choose).
+[issue](https://github.com/mdgascar/malagasy-intl-spec/issues/new/choose).
 
 ### Fixed in 0.9.0
 

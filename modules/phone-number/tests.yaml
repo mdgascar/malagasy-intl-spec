@@ -1,4 +1,4 @@
-# Shared test vectors for the phone module. Every language must pass all of them.
+# Shared test vectors for the phone-number module. Every language must pass all of them.
 # Default function: parsePhone.
 - input: '0341234567'
   expected:

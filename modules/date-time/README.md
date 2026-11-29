@@ -1,4 +1,4 @@
-# date: Malagasy dates
+# date-time: Malagasy dates
 
 Writes Gregorian dates in Malagasy, reads them back, says the time of day in words, and gives the
 Malagasy names of months and weekdays.
