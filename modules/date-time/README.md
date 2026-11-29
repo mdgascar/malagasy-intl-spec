@@ -82,34 +82,34 @@ and reading the ISO weekday of a date object (`MalagasyDate->isoWeekday()` in PH
 
 ## Telling the time
 
-**Rule 7.** **Time** (`spellTime`): `amin'ny`, the hour on a 12-hour clock in words, the minutes, then the
-part of the day: `14:30` → `amin'ny roa sy sasany tolakandro`. Input is `HH:MM` text (00:00
-to 23:59, the hour may have one digit), `{ hour, minute }`, or a port's native time. Other
-text is `INVALID_FORMAT`, an hour outside 0–23 or a minute outside 0–59 `OUT_OF_RANGE`.
+**Rule 7.** **Time** (`spellTime`): `amin'ny`, the hour on a 12-hour clock in words, then `sy`,
+the minutes in words (rule 3 of number-words) and `minitra`, then the part of the day:
+`14:30` → `amin'ny roa sy telopolo minitra tolakandro`. On the hour nothing follows the hour:
+`14:00` → `amin'ny roa tolakandro`. Every minute is counted; there are no fractions (quarter,
+third, half) and no counting down to the next hour. Input is `HH:MM` text (00:00 to 23:59, the
+hour may have one digit), `{ hour, minute }`, or a port's native time. Other text is
+`INVALID_FORMAT`, an hour outside 0–23 or a minute outside 0–59 `OUT_OF_RANGE`.
 
-| Minutes | Words                             | `2:mm`                                                                                                                     |
-| ------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| 0       | (none)                            | `amin'ny roa`                                                                                                              |
-| 1–19    | `sy` and the minutes              | `2:05` → `amin'ny roa sy dimy`                                                                                             |
-| 15      | `sy fahefany` (a quarter)         | `amin'ny roa sy fahefany`                                                                                                  |
-| 20      | `sy fahatelony` (a third)         | `amin'ny roa sy fahatelony`                                                                                                |
-| 21–29   | `sy sasany latsaka` 30 − minutes  | `2:25` → `amin'ny roa sy sasany latsaka dimy`                                                                              |
-| 30      | `sy sasany` (a half)              | `amin'ny roa sy sasany`                                                                                                    |
-| 31–39   | `sy sasany mahery` minutes − 30   | `2:35` → `amin'ny roa sy sasany mahery dimy`                                                                               |
-| 40–59   | next hour, `latsaka` 60 − minutes | `2:40` → `amin'ny telo latsaka fahatelony`, `2:45` → `amin'ny telo latsaka fahefany`, `2:55` → `amin'ny telo latsaka dimy` |
+| Time  | Words                                                  |
+| ----- | ------------------------------------------------------ |
+| 02:00 | `amin'ny roa alina`                                    |
+| 02:01 | `amin'ny roa sy iray minitra alina`                    |
+| 07:15 | `amin'ny fito sy dimy ambin'ny folo minitra maraina`   |
+| 14:30 | `amin'ny roa sy telopolo minitra tolakandro`           |
+| 17:45 | `amin'ny dimy sy dimy amby efapolo minitra tolakandro` |
 
-The part of the day is that of the hour the time names, as in French: `maraina` 1–11,
-`atoandro` 12, `tolakandro` 13–17, `hariva` 18–23, `alina` 0 (said `roa ambin'ny folo`).
-`11:45` → `amin'ny roa ambin'ny folo latsaka fahefany atoandro`.
+Parts of the day, by the hour: `alina` 0–3 and 20–23, `maraina` 4–11, `atoandro` 12,
+`tolakandro` 13–17, `hariva` 18–19. Noon and midnight are counted like other hours (`roa
+ambin'ny folo`): `00:00` → `amin'ny roa ambin'ny folo alina`.
 
 **Rule 8.** **Reading the time** (`parseTime`): the words `spellTime` says, in any case and spacing,
 with or without `amin'ny`, back to `{ hour, minute }`. Every time of day has its own words.
-Anything else (no part of the day, other words, text over 128 characters) is
-`INVALID_FORMAT`.
+Anything else (no part of the day, other words, the older forms with `sasany`, `fahefany` or
+`latsaka`, text over 128 characters) is `INVALID_FORMAT`.
 
 **Rule 9.** **Date and time** (`spellDateTime`): the date in a style of rule 4 (default `long`),
 then the time in words of rule 7, joined as CLDR joins them (`{date} {time}`):
-`2026-11-23T14:30` → `23 Novambra 2026 amin'ny roa sy sasany tolakandro`. Input is
+`2026-11-23T14:30` → `23 Novambra 2026 amin'ny roa sy telopolo minitra tolakandro`. Input is
 `YYYY-MM-DDTHH:MM` text (a space may replace the `T`), `{ year, month, day, hour, minute }`,
 or a port's native date and time. The date and the time follow their own rules and errors.
 
@@ -132,12 +132,21 @@ or a port's native date and time. The date and the time follow their own rules a
   herinandro", second day of the week), [Alahady](https://malagasyword.org/bins/teny2/Alahady)
   ("andro voalohany amin'ny herinandro", first day of the week).
 
+## Recorded disagreements
+
+- **Minutes.** The phrasebook (Rasoloson) uses fractions and counts down to the next hour:
+  `sy sasany` (2:30), `telo latsaka fahefany` (2:45). The spec counts every minute
+  (`sy telopolo minitra`, `sy dimy amby efapolo minitra`), as the project lead decided on
+  2026-11-29 (rule 7).
+
 ## Recorded decisions
 
-- **Minutes and parts of the day (rule 7).** The sources give the hour, the quarter, the half and
-  `latsaka` before the next hour. The project lead set the rest on 2026-11-27: `fahatelony` for 20
-  and 40, `sasany latsaka` and `sasany mahery` around the half hour, `latsaka` from 40, and the
-  parts of the day by the French hours (matin, midi, après-midi, soir, minuit).
+- **Minutes and parts of the day (rule 7).** The source gives `amin'ny` and the hour. On
+  2026-11-29 the project lead set the rest, replacing the decision of 2026-11-27: every minute
+  is counted as `sy` + the number + `minitra` (no `fahefany`, `fahatelony`, `sasany`, `latsaka`
+  or `mahery`), nothing on the hour, the parts of the day `alina` 0–3 and 20–23, `maraina`
+  4–11, `atoandro` 12, `tolakandro` 13–17, `hariva` 18–19, and noon and midnight counted as
+  `roa ambin'ny folo`. `parseTime` reads only this spelling.
 
 - **`numeric` style `dd/MM/y`.** CLDR `mg` has no such pattern (its `short` is `y-MM-dd`). The
   project lead asked (2026-11-24) for both: CLDR by default, and `dd/MM/y` as an option because
