@@ -12,8 +12,6 @@
     "styles",
     "limits",
     "time",
-    "fractions",
-    "fractionsSource",
     "dayParts",
     "dayPartsSource",
     "dateTime"
@@ -149,7 +147,7 @@
       ],
       "type": "object",
       "unevaluatedProperties": false,
-      "required": ["prefix", "after", "before", "more"],
+      "required": ["prefix", "after", "minuteWord"],
       "properties": {
         "prefix": {
           "type": "string",
@@ -159,40 +157,13 @@
           "type": "string",
           "pattern": "^[a-z' ]+$"
         },
-        "before": {
-          "type": "string",
-          "pattern": "^[a-z' ]+$"
-        },
-        "more": {
+        "minuteWord": {
           "type": "string",
           "pattern": "^[a-z' ]+$"
         },
         "source": true,
         "checked": true
       }
-    },
-    "fractions": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["minutes", "word"],
-        "properties": {
-          "minutes": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 30
-          },
-          "word": {
-            "type": "string",
-            "pattern": "^[a-z' ]+$"
-          }
-        }
-      }
-    },
-    "fractionsSource": {
-      "$ref": "../../schemas/source.schema.json"
     },
     "dayParts": {
       "type": "array",

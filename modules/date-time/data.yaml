@@ -56,36 +56,27 @@ dateTime:
   pattern: '{1} {0}'
   source: https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-dates-full/main/mg/ca-gregorian.json
   checked: 2026-11-29
-# Telling the time (rule 7): 'amin'ny', the hour on a 12-hour clock in words, the minutes, then
-# the part of the day. 2:30 → 'amin'ny roa sy sasany', 2:45 → 'amin'ny telo latsaka fahefany'.
+# Telling the time (rule 7): 'amin'ny', the hour on a 12-hour clock in words, then 'sy', the
+# minutes in words and 'minitra', then the part of the day. 2:30 → 'amin'ny roa sy telopolo
+# minitra alina'. The prefix comes from the source; the minute form is a maintainer decision.
 time:
   prefix: "amin'ny"
   after: sy
-  before: latsaka
-  more: mahery
-  source: https://www.wildmadagascar.org/people/malagasy-time.html
-  checked: 2026-11-27
-# Minutes with their own word; every other minute is counted in words (rule 7).
-# 15 and 30: the phrasebook (Rasoloson, Hippocrene). 20 and 40: maintainer decision.
-fractions:
-  - { minutes: 15, word: fahefany }
-  - { minutes: 20, word: fahatelony }
-  - { minutes: 30, word: sasany }
-fractionsSource:
-  source: https://www.wildmadagascar.org/people/malagasy-time.html
-  checked: 2026-11-27
-# Parts of the day, by the hour (0–23) the time names, as in French: matin, midi,
-# après-midi, soir; minuit is the night. Names: Peace Corps Madagascar, Malagasy lessons.
-# Ranges: maintainer decision (2026-11-27).
+  minuteWord: minitra
+  source: https://github.com/mdgascar/malagasy-intl-spec/blob/dev/modules/date-time/README.md#recorded-decisions
+  checked: 2026-11-29
+# Parts of the day, by the hour (0–23) the time names. Names: Peace Corps Madagascar, Malagasy
+# lessons. Ranges: maintainer decision (2026-11-29).
 dayParts:
-  - { from: 0, to: 0, word: alina }
-  - { from: 1, to: 11, word: maraina }
+  - { from: 0, to: 3, word: alina }
+  - { from: 4, to: 11, word: maraina }
   - { from: 12, to: 12, word: atoandro }
   - { from: 13, to: 17, word: tolakandro }
-  - { from: 18, to: 23, word: hariva }
+  - { from: 18, to: 19, word: hariva }
+  - { from: 20, to: 23, word: alina }
 dayPartsSource:
   source: https://files.peacecorps.gov/multimedia/audio/languagelessons/madagascar/MG_Malagasy_Language_Lessons.pdf
-  checked: 2026-11-27
+  checked: 2026-11-29
 # maxReadLength: longest text parseDate reads, so a parser never scans unbounded input. The
 # longest formatted date, 'Alatsinainy 23 Septambra 2026', has 30 characters.
 limits:
