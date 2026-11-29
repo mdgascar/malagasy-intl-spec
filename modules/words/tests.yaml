@@ -542,12 +542,8 @@
   expected: 1001000000000
 - fn: parseWords
   input: 'dimy amby roapolo tapitrisa lavitrisa'
-  error: AMBIGUOUS
-  note: 'rule 15: both 25 000 000 000 000 000 and 20 000 005 000 000 000 are written so'
-- fn: parseWords
-  input: 'dimy amby roapolo tapitrisa lavitrisa'
-  args: [{ 'as': 'text' }]
-  error: AMBIGUOUS
+  error: OUT_OF_RANGE
+  note: 'rule 15: above 15 digits; this phrase is written for two numbers'
 - fn: parseWords
   input: "telo faingo efatra ambin'ny folo"
   expected: 3.14
@@ -576,29 +572,24 @@
   note: 'the older amby ny (Assimil, dictionary entry lavitrisa)'
 - fn: parseWords
   input: 'iray lavitrisa lavitrisa'
-  args: [{ 'as': 'text' }]
-  expected: '1000000000000000000'
-  note: 'exact text of any size'
+  error: OUT_OF_RANGE
+  note: 'rule 15: 19 digits'
 - fn: parseWords
-  input: 'roa tapitrisa lavitrisa faingo sivy'
-  args: [{ 'as': 'text' }]
-  expected: '2000000000000000.9'
+  input: 'iray tapitrisa lavitrisa'
+  error: OUT_OF_RANGE
+  note: 'rule 15: one million billion has 16 digits'
 - fn: parseWords
-  input: 'roa tapitrisa lavitrisa faingo sivy'
+  input: 'sivy amby sivifolo sy sivinjato sy sivy arivo sy sivy alina sy sivy hetsy sy sivy amby sivifolo amby sivinjato tapitrisa sy sivy amby sivifolo amby sivinjato amby sivy arivo amby sivy alina amby sivy hetsy lavitrisa'
+  expected: 999999999999999
+  note: 'rule 15: the largest value read'
+- fn: parseWords
+  input: 'sivy amby sivifolo sy sivinjato sy sivy arivo sy sivy alina sy sivy hetsy sy sivy amby sivifolo amby sivinjato tapitrisa sy sivy amby sivifolo amby sivinjato amby sivy arivo amby sivy alina amby sivy hetsy lavitrisa faingo dimy amby efapolo sy telonjato sy roa arivo sy iray alina sy sivy amby valopolo amby fitonjato tapitrisa sy enina amby dimampolo amby efajato amby telo arivo amby roa alina amby iray hetsy lavitrisa'
   error: PRECISION_LOSS
-  note: 'a number cannot hold 2000000000000000.9: never rounded silently'
+  note: '999999999999999.123456789012345: no number holds these 30 digits, never rounded silently'
 - fn: parseWords
-  input: 'folo lavitrisa lavitrisa'
-  error: PRECISION_LOSS
-  note: '10 000 000 000 000 000 000 is above every port integer'
-- fn: parseWords
-  input: 'folo lavitrisa lavitrisa'
+  input: 'sivy amby sivifolo sy sivinjato sy sivy arivo sy sivy alina sy sivy hetsy sy sivy amby sivifolo amby sivinjato tapitrisa sy sivy amby sivifolo amby sivinjato amby sivy arivo amby sivy alina amby sivy hetsy lavitrisa faingo dimy amby efapolo sy telonjato sy roa arivo sy iray alina sy sivy amby valopolo amby fitonjato tapitrisa sy enina amby dimampolo amby efajato amby telo arivo amby roa alina amby iray hetsy lavitrisa'
   args: [{ 'as': 'text' }]
-  expected: '10000000000000000000'
-- fn: parseWords
-  input: 'iraika amby sivifolo sy sivinjato sy efatra alina sy fito hetsy sy efatra amby dimampolo amby roanjato tapitrisa sy sivy amby sivifolo amby zato amby fito arivo amby sivy tapitrisa lavitrisa'
-  expected: 9007199254740991
-  note: 'largest exact integer'
+  expected: '999999999999999.123456789012345'
 - fn: parseWords
   input: 'dimy amby roanjato'
   error: INVALID_FORMAT

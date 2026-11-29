@@ -11,9 +11,10 @@
     "stale-data": "node tools/stale-data/index.ts",
     "new-module": "node tools/new-module/index.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "prettier --check . && pnpm typecheck && knip",
+    "lint": "prettier --check . && pnpm typecheck && knip && pnpm style-check",
     "format": "prettier --write .",
-    "hooks": "lefthook install"
+    "hooks": "lefthook install",
+    "style-check": "node tools/style-check/index.ts"
   },
   "devDependencies": {
     "@types/node": "^22.18.0",

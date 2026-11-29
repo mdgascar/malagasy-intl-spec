@@ -1,5 +1,7 @@
-// Validates every spec file: data against its module schema, vectors against the shared
-// schema, error codes against errors.yaml, and provenance dates.
+/**
+ * Validates every spec file: data against its module schema, vectors against the shared
+ * schema, error codes against errors.yaml, and provenance dates.
+ */
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { Ajv2020 } from 'ajv/dist/2020.js';

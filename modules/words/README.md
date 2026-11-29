@@ -119,14 +119,13 @@ safatsiroa sy telo tsitamboisa sy roa lavitrisa sy iray alinkisa`.
     - Case, spacing, curly apostrophes and the older spellings `ambin' ny` and `amby ny` do not
       matter. Anything else must be exactly what `spell` writes: `dimy amby roanjato` (not how
       205 is written) is `INVALID_FORMAT`.
-    - Text longer than 4096 characters (`limits.maxWordsLength`, above the longest spelling of
-      100-character decimal text) is `INVALID_FORMAT`.
+    - Text longer than 4096 characters (`limits.maxWordsLength`) is `INVALID_FORMAT`.
+    - The whole part and the decimals are each read up to 15 digits (`limits.maxReadDigits`),
+      below one million billion. Larger values are `OUT_OF_RANGE`: from there on, a few phrases
+      are what `spell` writes for two numbers (`dimy amby roapolo tapitrisa lavitrisa` is both
+      25 000 000 000 000 000 and 20 000 005 000 000 000), and the reader never guesses.
     - A number value that cannot hold the result exactly is `PRECISION_LOSS`, never a rounded
-      value; `{ as: 'text' }` gives the exact decimal digits instead, of any size.
-    - From one million billion up, a few phrases are what `spell` writes for two numbers:
-      `dimy amby roapolo tapitrisa lavitrisa` is both 25 000 000 000 000 000 (count 25 000 000)
-      and 20 000 005 000 000 000 (count 20 000 005). Such text is `AMBIGUOUS`: the reader never
-      picks one.
+      value; `{ as: 'text' }` gives the exact decimal digits instead.
 
 ## Errors
 
@@ -140,7 +139,7 @@ safatsiroa sy telo tsitamboisa sy roa lavitrisa sy iray alinkisa`.
 | `spellOrdinal`: a number with decimals        | `INVALID_TYPE`   |
 | `parseWords`: not text, or an unknown `as`    | `INVALID_TYPE`   |
 | `parseWords`: words `spell` does not write    | `INVALID_FORMAT` |
-| `parseWords`: words two numbers share         | `AMBIGUOUS`      |
+| `parseWords`: more than 15 digits             | `OUT_OF_RANGE`   |
 | `parseWords`: a number cannot hold the result | `PRECISION_LOSS` |
 
 The spec sets no maximum. For number values, a port stops where its integer type stops being

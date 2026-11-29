@@ -15,7 +15,8 @@
     "fractions",
     "fractionsSource",
     "dayParts",
-    "dayPartsSource"
+    "dayPartsSource",
+    "dateTime"
   ],
   "$defs": {
     "name": {
@@ -220,6 +221,24 @@
     },
     "dayPartsSource": {
       "$ref": "../../schemas/source.schema.json"
+    },
+    "dateTime": {
+      "allOf": [
+        {
+          "$ref": "../../schemas/source.schema.json"
+        }
+      ],
+      "type": "object",
+      "unevaluatedProperties": false,
+      "required": ["pattern"],
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "pattern": "\\{1\\}.*\\{0\\}|\\{0\\}.*\\{1\\}"
+        },
+        "source": true,
+        "checked": true
+      }
     }
   }
 }

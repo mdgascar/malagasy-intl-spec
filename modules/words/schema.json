@@ -170,7 +170,7 @@
     "limits": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["min", "maxTextLength", "maxWordsLength"],
+      "required": ["min", "maxTextLength", "maxWordsLength", "maxReadDigits"],
       "properties": {
         "min": {
           "type": "integer",
@@ -184,6 +184,10 @@
           "type": "integer",
           "minimum": 1,
           "description": "Longest words text read by parseWords."
+        },
+        "maxReadDigits": {
+          "type": "integer",
+          "minimum": 1
         }
       }
     },

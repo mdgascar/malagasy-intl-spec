@@ -1,5 +1,7 @@
-// Lists spec data entries whose `checked:` date is older than 12 months.
-// Prints a Markdown issue body; the monthly workflow opens or updates an issue with it.
+/**
+ * Lists spec data entries whose `checked:` date is older than 12 months.
+ * Prints a Markdown issue body; the monthly workflow opens or updates an issue with it.
+ */
 import { isoDate, listModules, moduleFile, readYaml } from '../lib/spec.ts';
 
 const MAX_AGE_MONTHS = 12;
@@ -39,6 +41,6 @@ if (stale.length === 0) {
     `These entries were last checked before ${cutoffDate}. Re-check each source, then update \`checked:\` (and the value if it changed).\n`,
   );
   for (const entry of stale) {
-    console.log(`- [ ] \`${entry.path}\` — checked ${entry.checked} — ${entry.source}`);
+    console.log(`- [ ] \`${entry.path}\` (checked ${entry.checked}) ${entry.source}`);
   }
 }
