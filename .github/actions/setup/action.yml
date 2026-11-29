@@ -1,4 +1,4 @@
-name: Set up mdg-utils-spec
+name: Set up malagasy-intl-spec
 description: Install pnpm, Node.js and dependencies from the lockfile.
 inputs:
   node-version:

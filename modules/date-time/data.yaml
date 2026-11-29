@@ -48,7 +48,7 @@ styles:
     checked: 2026-11-24
   - id: numeric
     pattern: dd/MM/y
-    source: https://github.com/mdgascar/mdg-utils-spec/blob/dev/modules/date/README.md#recorded-decisions
+    source: https://github.com/mdgascar/malagasy-intl-spec/blob/dev/modules/date-time/README.md#recorded-decisions
     checked: 2026-11-24
 # A date and a time together (rule 9): the date, then the time in words. CLDR dateTimeFormats
 # for mg, every width: '{1} {0}' ({1} the date, {0} the time).

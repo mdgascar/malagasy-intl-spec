@@ -7,15 +7,15 @@ docs:
 data:
   - changed-files:
       - any-glob-to-any-file: 'modules/*/data.yaml'
-phone:
+phone-number:
   - changed-files:
-      - any-glob-to-any-file: modules/phone/**
-words:
+      - any-glob-to-any-file: modules/phone-number/**
+number-words:
   - changed-files:
-      - any-glob-to-any-file: modules/words/**
+      - any-glob-to-any-file: modules/number-words/**
 ariary:
   - changed-files:
       - any-glob-to-any-file: modules/ariary/**
-date:
+date-time:
   - changed-files:
-      - any-glob-to-any-file: modules/date/**
+      - any-glob-to-any-file: modules/date-time/**

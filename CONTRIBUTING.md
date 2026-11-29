@@ -1,4 +1,4 @@
-# Contributing to mdg-utils-spec
+# Contributing to malagasy-intl-spec
 
 This repository is the contract. Changes here reach every language, so they are reviewed for
 correctness and sources first.
