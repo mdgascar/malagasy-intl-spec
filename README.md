@@ -69,6 +69,12 @@ Bugs found in the spec or its data, and what became of them. Report a new one in
 | phone  | Yas numbers in `036` were `UNKNOWN_OPERATOR`.                                                                                                                                                                         | `36` added for Yas Madagascar.                                                                           |
 | phone  | Fixed-line numbers (`020 …`, `022 …`) were `UNKNOWN_OPERATOR`, and the error description said "mobile operator".                                                                                                      | Fixed lines added with their zones and towns (rule 3); `UNKNOWN_OPERATOR` covers every operator.         |
 
+### Fixed in 0.13.0
+
+| Module    | Bug                                                                                                                                                               | Fix                                                                                  |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| date-time | `spellTime` said minutes with fractions and counted down (`sy sasany`, `telo latsaka fahefany`), and gave wrong parts of the day at night (`2:00` was `maraina`). | Every minute counted with `minitra`; `alina` 0–3 and 20–23, `hariva` 18–19 (rule 7). |
+
 ### Fixed in 0.11.0
 
 | Module | Bug                                                                                                                                                                   | Fix                                                                                                        |
