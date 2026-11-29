@@ -109,7 +109,8 @@
             "pattern": "^[a-z]+$"
           },
           "value": {
-            "$ref": "#/$defs/character"
+            "type": "string",
+            "maxLength": 1
           },
           "source": true,
           "checked": true
