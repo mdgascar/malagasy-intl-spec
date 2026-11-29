@@ -1,6 +1,8 @@
-// Scaffolds a spec module: README, data, schema and test vectors.
-// Each language repo has its own scaffold for the code side.
-// Usage: just new-module <name>   (lower-case, e.g. ariary)
+/**
+ * Scaffolds a spec module: README, data, schema and test vectors.
+ * Each language repo has its own scaffold for the code side.
+ * Usage: just new-module <name>   (lower-case, e.g. ariary)
+ */
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { JSON_INDENT, MODULES_DIR, ROOT_DIR, isoDate } from '../lib/spec.ts';
