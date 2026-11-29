@@ -10,7 +10,8 @@ const TEXT_FILE = /\.(ts|tsx|js|mjs|cjs|md|mdx|json|ya?ml|astro|php)$/;
 const SKIPPED =
   /(^|\/)(generated|dist|node_modules|etc)\/|\.d\.ts$|CHANGELOG\.md$|pnpm-lock\.yaml$/;
 const LINE_COMMENT = /^\s*\/\/(?!\s*(eslint-|@ts-|prettier-ignore|GENERATED:))/;
-const EM_DASH = '—';
+const EM_DASH_CODE_POINT = 0x2014;
+const EM_DASH = String.fromCodePoint(EM_DASH_CODE_POINT);
 
 const files = execFileSync('git', ['ls-files'], { encoding: 'utf8' })
   .split('\n')
