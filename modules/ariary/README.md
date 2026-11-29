@@ -38,12 +38,12 @@ nothing.
    grouped, rounded or padded: `1500.5` → `Ar 1 500,5`, `0.25` → `Ar 0,25`.
 3. **Options** (`formatAriary` and `formatFmg`):
 
-   | Option            | Values                            | Example for 1500.5 |
-   | ----------------- | --------------------------------- | ------------------ |
-   | `grouping`        | `space` (default), `dot`, `comma` | `Ar 1.500,5`       |
-   | `decimal`         | `comma` (default), `dot`          | `Ar 1 500.5`       |
-   | `symbolPosition`  | `before` (default), `after`       | `1 500,5 Ar`       |
-   | `currencyDisplay` | `symbol` (default), `code`        | `MGA 1 500,5`      |
+   | Option            | Values                                    | Example for 1500.5        |
+   | ----------------- | ----------------------------------------- | ------------------------- |
+   | `grouping`        | `space` (default), `dot`, `comma`, `none` | `Ar 1.500,5`, `Ar 1500,5` |
+   | `decimal`         | `comma` (default), `dot`                  | `Ar 1 500.5`              |
+   | `symbolPosition`  | `before` (default), `after`               | `1 500,5 Ar`              |
+   | `currencyDisplay` | `symbol` (default), `code`                | `MGA 1 500,5`             |
 
    The defaults are the Malagasy way. With `dot` grouping, decimals still follow a comma:
    `1234567.89` → `Ar 1.234.567,89`. **A comma is never a thousand separator in Madagascar**:
@@ -59,6 +59,10 @@ nothing.
    - Without `grouping`, digit groups may be separated by spaces, no-break spaces, narrow
      no-break spaces (U+202F) or dots, the same separator throughout. With `grouping`, only that
      separator (`space` takes all three spaces). Every group after the first has three digits.
+   - With `grouping: 'none'`, no thousand separator is accepted: only digits, then the
+     `decimal` separator and the decimals. `parseAriary('1500,5', { grouping: 'none' })` →
+     `1500.5`; `1 500` and `1.500` are `INVALID_FORMAT`. With `decimal: 'dot'` too, `1.500` is
+     `1.5`: the strict reading for fields where people type a plain number.
    - Decimals follow one `decimal` separator, a comma by default: `1 500,50 Ar` → `1500.5`,
      `0,5` → `0.5`. **By default `1,500` is 1.5**, the Malagasy reading, not fifteen hundred
      (see "Recorded decisions"). For text in another convention, say so:
@@ -103,6 +107,10 @@ nothing.
 
 ## Recorded decisions
 
+- **`grouping: 'none'` (rules 3 and 4).** The project lead asked on 2026-11-30 for a strict mode
+  with no thousand separator, so a field can accept a plain number with one decimal mark
+  (`1500,5`, or `1.5` with `decimal: 'dot'`) and nothing else. It is opt-in; the defaults do not
+  change.
 - **Space or dot, never a comma.** CLDR `mg` groups thousands with a comma (`Ar 1,500`). The
   project lead decided (2026-11-24) that Madagascar uses a space or a dot, which matches the
   Ministry of Finance documents above. The spec follows the space by default, offers the dot

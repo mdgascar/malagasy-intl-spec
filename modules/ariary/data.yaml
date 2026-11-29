@@ -32,6 +32,11 @@ groupSeparators:
     value: ','
     source: https://github.com/mdgascar/malagasy-intl-spec/blob/dev/modules/ariary/README.md#recorded-decisions
     checked: 2026-11-26
+  # Opt-in only: no thousand separator at all, for strict fields ('1500,5' only).
+  - id: none
+    value: ''
+    source: https://github.com/mdgascar/malagasy-intl-spec/blob/dev/modules/ariary/README.md#recorded-decisions
+    checked: 2026-11-29
 # Before the decimals, when formatting and reading. The first one is the default:
 # 1500.5 → 'Ar 1 500,5'. The dot is opt-in, for text written in another convention.
 decimalSeparators:

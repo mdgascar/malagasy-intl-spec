@@ -42,6 +42,15 @@
   expected: 'Ar 1.500'
   note: 'dot grouping option'
 - fn: formatAriary
+  input: 1500.5
+  args: [{ 'grouping': 'none' }]
+  expected: 'Ar 1500,5'
+  note: 'grouping none: no thousand separator (decision 2026-11-30)'
+- fn: formatAriary
+  input: 2500000
+  args: [{ 'grouping': 'none', 'symbolPosition': 'after' }]
+  expected: '2500000 Ar'
+- fn: formatAriary
   input: 1500
   args: [{ 'symbolPosition': 'after' }]
   expected: '1 500 Ar'
@@ -130,6 +139,29 @@
   input: 1500
   args: [{ 'symbolPosition': 'middle' }]
   error: INVALID_TYPE
+- fn: parseAriary
+  input: '1500,5'
+  args: [{ 'grouping': 'none' }]
+  expected: 1500.5
+  note: 'grouping none: digits and one decimal mark only'
+- fn: parseAriary
+  input: '1 500'
+  args: [{ 'grouping': 'none' }]
+  error: INVALID_FORMAT
+  note: 'grouping none rejects every thousand separator'
+- fn: parseAriary
+  input: '1.500'
+  args: [{ 'grouping': 'none' }]
+  error: INVALID_FORMAT
+- fn: parseAriary
+  input: '1.500'
+  args: [{ 'grouping': 'none', 'decimal': 'dot' }]
+  expected: 1.5
+  note: 'strict reading: the dot is the decimal point'
+- fn: parseAriary
+  input: 'Ar 1500'
+  args: [{ 'grouping': 'none' }]
+  expected: 1500
 - fn: parseAriary
   input: 'Ar 1 500'
   expected: 1500
