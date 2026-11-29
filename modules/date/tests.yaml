@@ -319,8 +319,8 @@
   error: INVALID_TYPE
 - fn: parseDate
   input: '5 Mey 12'
-  error: AMBIGUOUS
-  note: "'Mey' is the month name and its abbreviation: 5 May 12 (long) or 12 May 5 (medium)"
+  expected: { year: 12, month: 5, day: 5 }
+  note: "'Mey' is the month name and its abbreviation: long is tried first, so 5 May 12"
 - fn: parseDate
   input: '5 Mey 12'
   args: ['long']

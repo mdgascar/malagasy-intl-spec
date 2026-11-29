@@ -55,9 +55,10 @@ and reading the ISO weekday of a date object (`MalagasyDate->isoWeekday()` in PH
    spacing do not matter, and day and month may have one digit (`5/7/2026`). A `full` date
    must name its own weekday. A day that does not exist is `INVALID_FORMAT`, a year outside
    1–9999 `OUT_OF_RANGE`, text over 64 characters `INVALID_FORMAT`. With a `style`, only that
-   style is read. Without one, a text two styles read as different dates is `AMBIGUOUS`, never
-   guessed: `5 Mey 12` is 5 May of year 12 (`long`) or 12 May of year 5 (`medium`), since
-   `Mey` is both the name and the abbreviation. This only happens for years up to 31.
+   style is read. Without one, the styles are tried in the order of rule 4 (`long`, `full`,
+   `medium`, `short`, `numeric`) and the first that reads the text wins: `5 Mey 12` is
+   5 May of year 12 (`long`), not 12 May of year 5 (`medium`). Only years up to 31 can read two
+   ways; pass the style to read another one.
 
 6. **Names.** Months 1–12, weekdays numbered as in ISO 8601 (Monday 1 … Sunday 7). Width
    `wide` (default) or `abbreviated`; other widths are `INVALID_TYPE`, other numbers

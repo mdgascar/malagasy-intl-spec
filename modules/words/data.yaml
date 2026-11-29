@@ -268,3 +268,6 @@ limits:
   min: 0
   maxTextLength: 100
   maxWordsLength: 4096
+  # parseWords reads whole parts and decimals of up to 15 digits: below 10^15 every phrase
+  # names one number (rule 15).
+  maxReadDigits: 15
