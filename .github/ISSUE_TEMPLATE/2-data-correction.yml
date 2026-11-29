@@ -10,10 +10,10 @@ body:
     attributes:
       label: Module
       options:
-        - phone
-        - words
+        - phone-number
+        - number-words
         - ariary
-        - date
+        - date-time
     validations:
       required: true
   - type: input

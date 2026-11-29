@@ -1,4 +1,4 @@
-# Shared test vectors for the date module. Every language must pass all of them.
+# Shared test vectors for the date-time module. Every language must pass all of them.
 # Default function: formatDate. Weekdays are checked against an independent calendar.
 - fn: formatDate
   input: '2026-11-23'

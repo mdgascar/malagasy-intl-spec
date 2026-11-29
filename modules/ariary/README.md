@@ -24,7 +24,7 @@ nothing.
 ## Rules
 
 1. **Amounts are numbers from 0 up, whole or decimal**, with any number of decimal places: the
-   same range as the words module. The spec sets no maximum; a port stops at its largest exact
+   same range as the number-words module. The spec sets no maximum; a port stops at its largest exact
    integer: `Number.MAX_SAFE_INTEGER` (9 007 199 254 740 991) in JavaScript, `PHP_INT_MAX` in PHP
    for whole amounts and 9 007 199 254 740 991 for decimal ones. Negative amounts and amounts
    above that limit are `OUT_OF_RANGE`; anything that is not a finite number is `INVALID_TYPE`.
@@ -72,7 +72,7 @@ nothing.
      or above the port's largest exact integer) is `PRECISION_LOSS`. The option
      `{ as: 'text' }` gives the exact decimal digits instead: `parseAriary('0,123456789012345678',
 { as: 'text' })` → `'0.123456789012345678'`.
-5. **In words:** the number in words (see the words module) followed by `ariary`:
+5. **In words:** the number in words (see the number-words module) followed by `ariary`:
    `1500` → `dimanjato sy arivo ariary`, `1500.5` → `dimanjato sy arivo faingo dimy ariary`.
    The words `system` option applies (words rule 12): `30 000 000` in the traditional system →
    `telo safatsiroa ariary`. The amount may also be decimal text (words rule 13), read exactly,

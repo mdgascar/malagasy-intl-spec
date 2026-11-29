@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/mdgascar/mdg-utils-spec/modules/phone/schema.json",
+  "$id": "https://github.com/mdgascar/malagasy-intl-spec/modules/phone-number/schema.json",
   "title": "Madagascar telephone numbering",
   "type": "object",
   "additionalProperties": false,

@@ -79,7 +79,7 @@ write(
   `${JSON.stringify(
     {
       $schema: 'https://json-schema.org/draft/2020-12/schema',
-      $id: `https://github.com/mdgascar/mdg-utils-spec/modules/${name}/schema.json`,
+      $id: `https://github.com/mdgascar/malagasy-intl-spec/modules/${name}/schema.json`,
       title: name,
       type: 'object',
       additionalProperties: false,
@@ -104,5 +104,5 @@ write(
 );
 
 console.log(
-  `Next: fill modules/${name}/, run \`just validate\`, then scaffold the code in mdg-utils-js and mdg-utils-php.`,
+  `Next: fill modules/${name}/, run \`just validate\`, then scaffold the code in malagasy-intl-js and malagasy-intl-php.`,
 );
