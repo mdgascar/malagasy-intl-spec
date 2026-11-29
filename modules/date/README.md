@@ -10,18 +10,19 @@ is set by the rules and test vectors here. Parsers (text typed by users → valu
 `parse` throws, `safeParse` returns the value or the error code, `tryParse` returns the value or
 nothing.
 
-| Function        | Does                                            | JavaScript                       | PHP                                               |
-| --------------- | ----------------------------------------------- | -------------------------------- | ------------------------------------------------- |
-| `formatDate`    | Date → text in a `DateStyle`                    | `formatDate(date, style)`        | `MalagasyDate::fromString($date)->format($style)` |
-| `parseDate`     | Malagasy date text → date, or throws            | `parseDate(text, style)`         | `MalagasyDate::parse($text, $style)`              |
-| `safeParseDate` | Text → date or error code, never throws         | `safeParseDate(text, style)`     | `MalagasyDate::safeParse($text, $style)`          |
-| `tryParseDate`  | Text → date, or nothing, never throws           | `tryParseDate(text, style)`      | `MalagasyDate::tryParse($text, $style)` → `null`  |
-| `spellTime`     | Time → Malagasy words                           | `spellTime(time)`                | `MalagasyTime::fromString($time)->spell()`        |
-| `parseTime`     | Words → time, or throws                         | `parseTime(text)`                | `MalagasyTime::parse($text)`                      |
-| `safeParseTime` | Words → time or error code, never throws        | `safeParseTime(text)`            | `MalagasyTime::safeParse($text)`                  |
-| `tryParseTime`  | Words → time, or nothing, never throws          | `tryParseTime(text)`             | `MalagasyTime::tryParse($text)` → `null`          |
-| `monthName`     | `1`–`12` → month name, wide or abbreviated      | `monthName(month, width)`        | `MalagasyDate::monthName($month, $width)`         |
-| `weekdayName`   | ISO weekday `1`–`7` → name, wide or abbreviated | `weekdayName(isoWeekday, width)` | `MalagasyDate::weekdayName($weekday, $width)`     |
+| Function        | Does                                            | JavaScript                       | PHP                                                |
+| --------------- | ----------------------------------------------- | -------------------------------- | -------------------------------------------------- |
+| `formatDate`    | Date → text in a `DateStyle`                    | `formatDate(date, style)`        | `MalagasyDate::fromString($date)->format($style)`  |
+| `parseDate`     | Malagasy date text → date, or throws            | `parseDate(text, style)`         | `MalagasyDate::parse($text, $style)`               |
+| `safeParseDate` | Text → date or error code, never throws         | `safeParseDate(text, style)`     | `MalagasyDate::safeParse($text, $style)`           |
+| `tryParseDate`  | Text → date, or nothing, never throws           | `tryParseDate(text, style)`      | `MalagasyDate::tryParse($text, $style)` → `null`   |
+| `spellTime`     | Time → Malagasy words                           | `spellTime(time)`                | `MalagasyTime::fromString($time)->spell()`         |
+| `parseTime`     | Words → time, or throws                         | `parseTime(text)`                | `MalagasyTime::parse($text)`                       |
+| `safeParseTime` | Words → time or error code, never throws        | `safeParseTime(text)`            | `MalagasyTime::safeParse($text)`                   |
+| `tryParseTime`  | Words → time, or nothing, never throws          | `tryParseTime(text)`             | `MalagasyTime::tryParse($text)` → `null`           |
+| `spellDateTime` | Date and time → date, then time in words        | `spellDateTime(dateTime, style)` | `MalagasyDateTime::fromString($dt)->spell($style)` |
+| `monthName`     | `1`–`12` → month name, wide or abbreviated      | `monthName(month, width)`        | `MalagasyDate::monthName($month, $width)`          |
+| `weekdayName`   | ISO weekday `1`–`7` → name, wide or abbreviated | `weekdayName(isoWeekday, width)` | `MalagasyDate::weekdayName($weekday, $width)`      |
 
 Allowed per language, because they adapt native types: building a date from the language's own
 date type (`Date` in JavaScript, `DateTimeInterface` via `MalagasyDate::fromDateTime()` in PHP)
@@ -105,6 +106,12 @@ The part of the day is that of the hour the time names, as in French: `maraina` 
 with or without `amin'ny`, back to `{ hour, minute }`. Every time of day has its own words.
 Anything else (no part of the day, other words, text over 128 characters) is
 `INVALID_FORMAT`.
+
+**Rule 9.** **Date and time** (`spellDateTime`): the date in a style of rule 4 (default `long`),
+then the time in words of rule 7, joined as CLDR joins them (`{date} {time}`):
+`2026-11-23T14:30` → `23 Novambra 2026 amin'ny roa sy sasany tolakandro`. Input is
+`YYYY-MM-DDTHH:MM` text (a space may replace the `T`), `{ year, month, day, hour, minute }`,
+or a port's native date and time. The date and the time follow their own rules and errors.
 
 ## Sources
 

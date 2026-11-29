@@ -50,6 +50,12 @@ styles:
     pattern: dd/MM/y
     source: https://github.com/mdgascar/mdg-utils-spec/blob/dev/modules/date/README.md#recorded-decisions
     checked: 2026-11-24
+# A date and a time together (rule 9): the date, then the time in words. CLDR dateTimeFormats
+# for mg, every width: '{1} {0}' ({1} the date, {0} the time).
+dateTime:
+  pattern: '{1} {0}'
+  source: https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-dates-full/main/mg/ca-gregorian.json
+  checked: 2026-11-29
 # Telling the time (rule 7): 'amin'ny', the hour on a 12-hour clock in words, the minutes, then
 # the part of the day. 2:30 → 'amin'ny roa sy sasany', 2:45 → 'amin'ny telo latsaka fahefany'.
 time:

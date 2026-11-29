@@ -444,3 +444,44 @@
 - fn: parseTime
   input: 230
   error: INVALID_TYPE
+# spellDateTime (rule 9): the date, then the time in words.
+- fn: spellDateTime
+  input: '2026-11-23T14:30'
+  expected: "23 Novambra 2026 amin'ny roa sy sasany tolakandro"
+- fn: spellDateTime
+  input: '2026-11-23 07:15'
+  expected: "23 Novambra 2026 amin'ny fito sy fahefany maraina"
+  note: 'a space may replace the T'
+- fn: spellDateTime
+  input: '2026-11-23T14:30'
+  args: ['full']
+  expected: "Alatsinainy 23 Novambra 2026 amin'ny roa sy sasany tolakandro"
+- fn: spellDateTime
+  input: '1960-06-26T10:00'
+  args: ['full']
+  expected: "Alahady 26 Jona 1960 amin'ny folo maraina"
+  note: 'independence day'
+- fn: spellDateTime
+  input: { year: 2026, month: 11, day: 23, hour: 17, minute: 45 }
+  expected: "23 Novambra 2026 amin'ny enina latsaka fahefany hariva"
+- fn: spellDateTime
+  input: '2026-11-23'
+  error: INVALID_FORMAT
+  note: 'a time is needed'
+- fn: spellDateTime
+  input: '2026-02-30T10:00'
+  error: INVALID_FORMAT
+  note: 'impossible date'
+- fn: spellDateTime
+  input: '2026-11-23T24:00'
+  error: INVALID_FORMAT
+- fn: spellDateTime
+  input: { year: 2026, month: 11, day: 23, hour: 25, minute: 0 }
+  error: OUT_OF_RANGE
+- fn: spellDateTime
+  input: 202611231430
+  error: INVALID_TYPE
+- fn: spellDateTime
+  input: '2026-11-23T14:30'
+  args: ['weekly']
+  error: INVALID_TYPE
