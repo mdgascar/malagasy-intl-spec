@@ -69,12 +69,16 @@ Bugs found in the spec or its data, and what became of them. Report a new one in
 | phone  | Yas numbers in `036` were `UNKNOWN_OPERATOR`.                                                                                                                                                                         | `36` added for Yas Madagascar.                                                                           |
 | phone  | Fixed-line numbers (`020 …`, `022 …`) were `UNKNOWN_OPERATOR`, and the error description said "mobile operator".                                                                                                      | Fixed lines added with their zones and towns (rule 3); `UNKNOWN_OPERATOR` covers every operator.         |
 
+### Fixed in 0.11.0
+
+| Module | Bug                                                                                                                                                                   | Fix                                                                                                        |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| words  | From one million billion up, a few phrases are written the same for two numbers (`dimy amby roapolo tapitrisa lavitrisa`), so `parseWords` had to answer `AMBIGUOUS`. | `parseWords` reads up to 15 digits, where every phrase names one number; larger values are `OUT_OF_RANGE`. |
+| date   | `5 Mey 12` read as two dates (`Mey` is both the name and the abbreviation of May), so `parseDate` answered `AMBIGUOUS`.                                               | Without a style, the styles are tried in a fixed order and the first that reads wins (`long`).             |
+
 ### Open
 
-| Module | Bug                                                                                                                                                                                                        | Status                                                                    |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| words  | From one million billion up, a few phrases are written the same for two numbers: `dimy amby roapolo tapitrisa lavitrisa` (25 000 000 000 000 000, or 20 000 005 000 000 000). The language itself does it. | `parseWords` answers `AMBIGUOUS` and never guesses. Waiting for a source. |
-| date   | `Mey` is both the name and the abbreviation of May, so `5 Mey 12` reads as two dates (styles `long` and `medium`). Only years up to 31.                                                                    | `parseDate` answers `AMBIGUOUS` unless a style is given. Comes from CLDR. |
+None.
 
 ## Contributing
 
