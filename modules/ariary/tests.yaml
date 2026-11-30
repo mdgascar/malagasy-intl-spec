@@ -2,49 +2,49 @@
 # Default function: formatAriary. \u00a0 is a no-break space, \u202f a narrow no-break space.
 - fn: formatAriary
   input: 0
-  expected: 'Ar 0'
+  expected: '0 Ar'
 - fn: formatAriary
   input: 5
-  expected: 'Ar 5'
+  expected: '5 Ar'
 - fn: formatAriary
   input: 999
-  expected: 'Ar 999'
+  expected: '999 Ar'
   note: 'no separator below 1000'
 - fn: formatAriary
   input: 1000
-  expected: 'Ar 1 000'
+  expected: '1 000 Ar'
 - fn: formatAriary
   input: 1500
-  expected: 'Ar 1 500'
+  expected: '1 500 Ar'
   note: 'default: symbol first, no-break spaces between groups'
 - fn: formatAriary
   input: 12345
-  expected: 'Ar 12 345'
+  expected: '12 345 Ar'
 - fn: formatAriary
   input: 100000
-  expected: 'Ar 100 000'
+  expected: '100 000 Ar'
 - fn: formatAriary
   input: 2026000
-  expected: 'Ar 2 026 000'
+  expected: '2 026 000 Ar'
 - fn: formatAriary
   input: 999999999999
-  expected: 'Ar 999 999 999 999'
+  expected: '999 999 999 999 Ar'
 - fn: formatAriary
   input: 1000000000000
-  expected: 'Ar 1 000 000 000 000'
+  expected: '1 000 000 000 000 Ar'
 - fn: formatAriary
   input: 9007199254740991
-  expected: 'Ar 9 007 199 254 740 991'
+  expected: '9 007 199 254 740 991 Ar'
   note: 'largest amount every port holds exactly (Number.MAX_SAFE_INTEGER)'
 - fn: formatAriary
   input: 1500
   args: [{ 'grouping': 'dot' }]
-  expected: 'Ar 1.500'
+  expected: '1.500 Ar'
   note: 'dot grouping option'
 - fn: formatAriary
   input: 1500.5
   args: [{ 'grouping': 'none' }]
-  expected: 'Ar 1500,5'
+  expected: '1500,5 Ar'
   note: 'grouping none: no thousand separator (decision 2026-11-30)'
 - fn: formatAriary
   input: 2500000
@@ -62,19 +62,19 @@
 - fn: formatAriary
   input: 2500000
   args: [{}]
-  expected: 'Ar 2 500 000'
+  expected: '2 500 000 Ar'
   note: 'empty options use the defaults'
 - fn: formatAriary
-  input: -1
-  error: OUT_OF_RANGE
-  note: 'negative amounts are not supported'
+  input: -1500
+  expected: '-1 500 Ar'
+  note: 'a negative amount: the minus sign right before the digits (decision 2026-11-29)'
 - fn: formatAriary
   input: 1.5
-  expected: 'Ar 1,5'
+  expected: '1,5 Ar'
   note: 'decimals follow a comma'
 - fn: formatAriary
   input: 1500.5
-  expected: 'Ar 1 500,5'
+  expected: '1 500,5 Ar'
 - fn: formatAriary
   input: 0.25
   args: [{ 'symbolPosition': 'after' }]
@@ -82,15 +82,15 @@
 - fn: formatAriary
   input: 1234567.89
   args: [{ 'grouping': 'dot' }]
-  expected: 'Ar 1.234.567,89'
+  expected: '1.234.567,89 Ar'
   note: 'dot grouping keeps the decimal comma'
 - fn: formatAriary
   input: 1234.5678
-  expected: 'Ar 1 234,5678'
+  expected: '1 234,5678 Ar'
   note: 'decimals are not grouped, rounded or padded'
 - fn: formatAriary
   input: 1e-7
-  expected: 'Ar 0,0000001'
+  expected: '0,0000001 Ar'
   note: 'no exponent notation'
 - fn: formatAriary
   input: .nan
@@ -100,11 +100,11 @@
   error: INVALID_TYPE
 - fn: formatAriary
   input: '1500'
-  expected: 'Ar 1 500'
+  expected: '1 500 Ar'
   note: 'decimal text is an amount too, written exactly'
 - fn: formatAriary
   input: '1500.25'
-  expected: 'Ar 1 500,25'
+  expected: '1 500,25 Ar'
 - fn: formatAriary
   input: '1 500'
   error: INVALID_FORMAT
@@ -112,12 +112,12 @@
 - fn: formatAriary
   input: 1500.5
   args: [{ 'grouping': 'comma', 'decimal': 'dot' }]
-  expected: 'Ar 1,500.5'
+  expected: '1,500.5 Ar'
   note: 'opt-in for another convention'
 - fn: formatAriary
   input: 1500.5
   args: [{ 'decimal': 'dot' }]
-  expected: 'Ar 1 500.5'
+  expected: '1 500.5 Ar'
 - fn: formatAriary
   input: 1500
   args: [{ 'grouping': 'comma' }]
@@ -320,9 +320,9 @@
   error: INVALID_FORMAT
   note: 'another currency'
 - fn: parseAriary
-  input: '-1 500'
-  error: INVALID_FORMAT
-  note: 'negative amounts are not supported'
+  input: '-1 500 Ar'
+  expected: -1500
+  note: 'a written negative reads back'
 - fn: parseAriary
   input: '007'
   error: INVALID_FORMAT
@@ -482,7 +482,7 @@
   error: OUT_OF_RANGE
 - fn: formatFmg
   input: 7500
-  expected: 'Fmg 7 500'
+  expected: '7 500 Fmg'
   note: 'francs use the same layout with the Fmg symbol'
 - fn: formatFmg
   input: 7500
@@ -490,10 +490,10 @@
   expected: '7.500 Fmg'
 - fn: formatFmg
   input: 7500.5
-  expected: 'Fmg 7 500,5'
+  expected: '7 500,5 Fmg'
 - fn: formatFmg
   input: -5
-  error: OUT_OF_RANGE
+  expected: '-5 Fmg'
 - fn: fmgToAriary
   input: '7501'
   expected: 1500.2
@@ -529,7 +529,7 @@
 - fn: formatAriary
   input: 1500
   args: [{ 'currencyDisplay': 'code' }]
-  expected: "MGA\u00a01\u00a0500"
+  expected: "1\u00a0500\u00a0MGA"
   note: 'the ISO 4217 code instead of the symbol'
 - fn: formatAriary
   input: 1500.5
@@ -538,7 +538,7 @@
 - fn: formatAriary
   input: 1500
   args: [{ 'currencyDisplay': 'symbol' }]
-  expected: "Ar\u00a01\u00a0500"
+  expected: "1\u00a0500\u00a0Ar"
   note: 'the default, named'
 - fn: formatAriary
   input: 1500
@@ -547,4 +547,38 @@
 - fn: formatFmg
   input: 7500
   args: [{ 'currencyDisplay': 'code' }]
-  expected: "MGF\u00a07\u00a0500"
+  expected: "7\u00a0500\u00a0MGF"
+
+- fn: formatAriary
+  input: -1500
+  args: [{ 'symbolPosition': 'before' }]
+  expected: 'Ar -1 500'
+  note: 'the sign stays right before the digits when the symbol comes first'
+- fn: formatAriary
+  input: '-0.5'
+  expected: '-0,5 Ar'
+- fn: formatAriary
+  input: 1500
+  args: [{ 'symbolPosition': 'before' }]
+  expected: 'Ar 1 500'
+  note: 'the symbol before the amount, as an option'
+- fn: parseAriary
+  input: 'Ar -1 500'
+  expected: -1500
+- fn: parseAriary
+  input: '-1500'
+  expected: -1500
+- fn: parseAriary
+  input: '- 1 500'
+  error: INVALID_FORMAT
+  note: 'the sign must touch the digits'
+- fn: parseAriary
+  input: '1 500-'
+  error: INVALID_FORMAT
+- fn: parseAriary
+  input: '-Ar 1 500'
+  error: INVALID_FORMAT
+- fn: parseAriary
+  input: '+1 500'
+  error: INVALID_FORMAT
+  note: 'only the minus sign is read'

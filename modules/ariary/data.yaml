@@ -68,7 +68,8 @@ legacyFranc:
   lastDay: 2004-12-31
   source: https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-core/supplemental/currencyData.json
   checked: 2026-11-24
-# Same range as the number-words module, so every amount can also be written in words. No max:
+# min: the smallest amount written in words or converted from FMG (rules 5 and 6); formatting
+# and reading also take negatives (rule 3). Same range as the number-words module. No max:
 # each port stops at its largest exact integer (README, rule 1).
 # maxTextLength: longest decimal text taken as an amount (words rule 13).
 # maxReadLength: longest text read back. formatAriary writes at most 329 characters for a
