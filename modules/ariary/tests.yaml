@@ -529,7 +529,7 @@
 - fn: formatAriary
   input: 1500
   args: [{ 'currencyDisplay': 'code' }]
-  expected: "MGA\u00a01\u00a0500"
+  expected: "1\u00a0500\u00a0MGA"
   note: 'the ISO 4217 code instead of the symbol'
 - fn: formatAriary
   input: 1500.5
@@ -538,7 +538,7 @@
 - fn: formatAriary
   input: 1500
   args: [{ 'currencyDisplay': 'symbol' }]
-  expected: "Ar\u00a01\u00a0500"
+  expected: "1\u00a0500\u00a0Ar"
   note: 'the default, named'
 - fn: formatAriary
   input: 1500
@@ -547,7 +547,7 @@
 - fn: formatFmg
   input: 7500
   args: [{ 'currencyDisplay': 'code' }]
-  expected: "MGF\u00a07\u00a0500"
+  expected: "7\u00a0500\u00a0MGF"
 
 - fn: formatAriary
   input: -1500
