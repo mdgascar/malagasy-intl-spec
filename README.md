@@ -13,7 +13,7 @@ Spec version: see [`VERSION`](VERSION) · releases are tagged `vX.Y.Z`.
 | --------------------------------------- | ------------------------------------------------------------------- |
 | [words](modules/number-words/README.md) | `21` → `iraika amby roapolo` and back, ordinals (`fahatelo`)        |
 | [phone](modules/phone-number/README.md) | Parse, validate and format `+261` mobile and fixed numbers          |
-| [ariary](modules/ariary/README.md)      | `1500` → `Ar 1 500`, parse, words, FMG                              |
+| [ariary](modules/ariary/README.md)      | `1500` → `1 500 Ar`, parse, words, FMG                              |
 | [date](modules/date-time/README.md)     | `2026-11-23` → `23 Novambra 2026` and back, month and weekday names |
 
 Each folder in [`modules/`](modules) holds:
