@@ -12,7 +12,7 @@ nothing.
 
 | Function          | Does                                            | JavaScript                                    | PHP                                                                     |
 | ----------------- | ----------------------------------------------- | --------------------------------------------- | ----------------------------------------------------------------------- |
-| `formatAriary`    | Amount → `Ar 1 500` (grouping, symbol position) | `formatAriary(amount, options)`               | `Ariary::fromInt($amount)->format(...)`, `Ariary::fromText($text)`      |
+| `formatAriary`    | Amount → `1 500 Ar` (grouping, symbol position) | `formatAriary(amount, options)`               | `Ariary::fromInt($amount)->format(...)`, `Ariary::fromText($text)`      |
 | `parseAriary`     | Text → amount, or throws                        | `parseAriary(text, options)`                  | `Ariary::parse($text, ...)->amount()`, `->digits`                       |
 | `safeParseAriary` | Text → amount or error code, never throws       | `safeParseAriary(text, options)`              | `Ariary::safeParse($text, ...)`                                         |
 | `tryParseAriary`  | Text → amount, or nothing, never throws         | `tryParseAriary(text, options)` → `undefined` | `Ariary::tryParse($text, ...)` → `null`                                 |
@@ -32,28 +32,36 @@ nothing.
    shortest exact decimal form: `1500.50` is `1500.5`. **Every function that takes an amount
    also takes decimal text** (words rule 13: digits, an optional point and decimals, at most
    100 characters), read exactly and with no upper limit: `formatAriary('1500.25')` →
-   `Ar 1 500,25`.
-2. **Default format: `Ar 1 500`.** Symbol `Ar`, a no-break space (U+00A0), then the digits in
-   groups of three separated by no-break spaces. **Decimals follow a comma**, as written, never
-   grouped, rounded or padded: `1500.5` → `Ar 1 500,5`, `0.25` → `Ar 0,25`.
+   `1 500,25 Ar`.
+2. **Default format: `1 500 Ar`.** The digits in groups of three separated by no-break spaces
+   (U+00A0), then a no-break space and the symbol `Ar`. **Decimals follow a comma**, as written, never
+   grouped, rounded or padded: `1500.5` → `1 500,5 Ar`, `0.25` → `0,25 Ar`.
 3. **Options** (`formatAriary` and `formatFmg`):
 
    | Option            | Values                                    | Example for 1500.5        |
    | ----------------- | ----------------------------------------- | ------------------------- |
-   | `grouping`        | `space` (default), `dot`, `comma`, `none` | `Ar 1.500,5`, `Ar 1500,5` |
-   | `decimal`         | `comma` (default), `dot`                  | `Ar 1 500.5`              |
-   | `symbolPosition`  | `before` (default), `after`               | `1 500,5 Ar`              |
-   | `currencyDisplay` | `symbol` (default), `code`                | `MGA 1 500,5`             |
+   | `grouping`        | `space` (default), `dot`, `comma`, `none` | `1.500,5 Ar`, `1500,5 Ar` |
+   | `decimal`         | `comma` (default), `dot`                  | `1 500.5 Ar`              |
+   | `symbolPosition`  | `after` (default), `before`               | `Ar 1 500,5`              |
+   | `currencyDisplay` | `symbol` (default), `code`                | `1 500,5 MGA`             |
 
    The defaults are the Malagasy way. With `dot` grouping, decimals still follow a comma:
-   `1234567.89` → `Ar 1.234.567,89`. **A comma is never a thousand separator in Madagascar**:
+   `1234567.89` → `1.234.567,89 Ar`. **A comma is never a thousand separator in Madagascar**:
    `grouping: 'comma'` and `decimal: 'dot'` exist only for text in another convention
-   (`Ar 1,500.5`). `grouping` and `decimal` must differ. `currencyDisplay: 'code'` writes the
+   (`1,500.5 Ar`). `grouping` and `decimal` must differ. `currencyDisplay: 'code'` writes the
    ISO 4217 code instead of the symbol: `MGA` for ariary, `MGF` for old francs. Any other value, or the same character
    for both, is `INVALID_TYPE`.
 
+   **Negative amounts:** a minus sign (`-`, U+002D) right before the digits: `-1500` →
+   `-1 500 Ar`, and `Ar -1 500` with `symbolPosition: 'before'`. `formatFmg` writes negatives the
+   same way. Amounts in words (`spellAriary`) and the FMG conversions stay from 0: a negative
+   there is `OUT_OF_RANGE`.
+
 4. **Reading text** (`parseAriary`, `safeParseAriary`, `tryParseAriary`), with the `grouping` and
    `decimal` options of rule 3 (no `symbolPosition`):
+   - Reads a negative amount written as `formatAriary` writes it: the minus sign right before
+     the digits (`-1 500 Ar`, `Ar -1 500`, `-1500`). A sign anywhere else (`- 1 500`, `1 500-`,
+     `-Ar 1 500`) and the plus sign are `INVALID_FORMAT`.
    - Accepts the currency as `Ar`, `MGA` or `Ariary` (any case), before or after the amount,
      or no currency at all, but not on both sides.
    - Without `grouping`, digit groups may be separated by spaces, no-break spaces, narrow
@@ -68,7 +76,7 @@ nothing.
      (see "Recorded decisions"). For text in another convention, say so:
      `parseAriary('1,500.50', { grouping: 'comma', decimal: 'dot' })` → `1500.5`.
    - Rejected with `INVALID_FORMAT`: a decimal point other than the `decimal` option, a second
-     decimal separator, a decimal separator with no digit on either side (`1,`, `,5`), signs,
+     decimal separator, a decimal separator with no digit on either side (`1,`, `,5`), signs other than that minus,
      leading zeros, other currencies, and input longer than 329 characters
      (`limits.maxReadLength`: the longest text `formatAriary` writes for a number, so every
      formatted amount reads back).
@@ -107,6 +115,10 @@ nothing.
 
 ## Recorded decisions
 
+- **Symbol after the amount, and negatives (rules 2 and 3).** On 2026-11-29 the project lead set
+  the default to `1 500 Ar` (the symbol after the amount, as people write it) and asked for
+  negative amounts with the minus sign right before the digits (`-1 500 Ar`, `Ar -1 500`).
+  `symbolPosition: 'before'` keeps `Ar 1 500`.
 - **`grouping: 'none'` (rules 3 and 4).** The project lead asked on 2026-11-30 for a strict mode
   with no thousand separator, so a field can accept a plain number with one decimal mark
   (`1500,5`, or `1.5` with `decimal: 'dot'`) and nothing else. It is opt-in; the defaults do not
@@ -114,14 +126,14 @@ nothing.
 - **Space or dot, never a comma.** CLDR `mg` groups thousands with a comma (`Ar 1,500`). The
   project lead decided (2026-11-24) that Madagascar uses a space or a dot, which matches the
   Ministry of Finance documents above. The spec follows the space by default, offers the dot
-  as an option, and keeps CLDR's symbol position (`Ar` first).
+  as an option. The symbol now goes after the amount by default (decision of 2026-11-29).
 - **Reading separators.** Text pasted from documents uses spaces, no-break spaces or narrow
   no-break spaces interchangeably, so all three count as the same separator when reading.
 - **Separator options, Malagasy by default.** Every option defaults to the Malagasy way; other
   conventions are opt-in, so a caller reading text from elsewhere says so instead of the
   library guessing. Decided by the project lead on 2026-11-26.
 - **Decimals, with a comma.** Amounts take any number of decimals, written after a comma
-  (`Ar 1 500,5`), as in French and Malagasy writing; the dot stays a thousand separator. Reading
+  (`1 500,5 Ar`), as in French and Malagasy writing; the dot stays a thousand separator. Reading
   `1,500` therefore gives 1.5: in Madagascar it is not ambiguous. Decided by the project lead on
   2026-11-26, confirmed 2026-11-27.
 - **No silent rounding.** Reading and converting never round: a value a number cannot hold is
@@ -141,6 +153,9 @@ nothing.
 
 ## Recorded disagreements
 
+- **Symbol position.** CLDR `mg` and the Ministry of Finance documents put the symbol first
+  (`Ar 1 500`). The spec writes it after the amount by default (decision of 2026-11-29); `before`
+  is an option.
 - **Minor unit.** ISO 4217 lists 2 minor units for MGA; CLDR uses 0 digits and amounts are
   usually written without decimals. Since spec 0.5.0 the spec follows neither limit: amounts
   take any number of decimals (see "Recorded decisions").
