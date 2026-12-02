@@ -132,6 +132,7 @@ nothing.
   the default to `1 500 Ar` (the symbol after the amount, as people write it) and asked for
   negative amounts with the minus sign right before the digits (`-1 500 Ar`, `Ar -1 500`).
   `symbolPosition: 'before'` keeps `Ar 1 500`.
+  Confirmed by the project lead on 2026-12-02: negatives stay `-1 500 Ar`.
 - **`grouping: 'none'` (rules 3 and 4).** The project lead asked on 2026-11-30 for a strict mode
   with no thousand separator, so a field can accept a plain number with one decimal mark
   (`1500,5`, or `1.5` with `decimal: 'dot'`) and nothing else. It is opt-in; the defaults do not

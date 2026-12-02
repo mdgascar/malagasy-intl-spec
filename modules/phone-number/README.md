@@ -99,7 +99,8 @@ area: null # for a geographic fixed number: { name: Toamasina, province: Toamasi
 - Prefix 36 (Yas Madagascar): announcement on the operator's official Facebook page ("Tonga ny
   préfixe 036, manampy ny 034 sy 038"),
   <https://www.facebook.com/YasMadagasikara/posts/-vaovao-ao-aminny-yas-madagascar-tonga-ny-pr%C3%A9fixe-036-manampy-ny-034-sy-038-1-00/1405609748336274/>.
-  Not in the ITU filing yet.
+  Not in the ITU filing yet. Confirmed again by Yas on its Instagram page on 2026-12-02:
+  <https://www.instagram.com/p/Dcku7MPDLPM/>. The prefix belongs to Yas, not Airtel.
 - Fixed lines, zones and towns: the 27.VIII.2013 plan in the ITU document above.
 - Telma renamed Yas Madagascar on 26 November 2024: L'Express de Madagascar,
   <https://www.lexpress.mg/2024/11/telephonie-mobile-telma-change-de-nom.html>.
