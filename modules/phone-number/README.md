@@ -15,6 +15,7 @@ nothing.
 | `safeParsePhone`      | Text → parsed value or error code, never throws   | `safeParsePhone(input)`              | `PhoneNumber::safeParse($input)`              |
 | `tryParsePhone`       | Text → parsed value, or nothing, never throws     | `tryParsePhone(input)` → `undefined` | `PhoneNumber::tryParse($input)` → `null`      |
 | `isValidPhone`        | Any value → `true`/`false`, never throws          | `isValidPhone(input)`                | `PhoneNumber::isValid($input)`                |
+| `formatPhoneInput`    | Text being typed → grouped (rule 6)               | `formatPhoneInput(text)`             | `PhoneNumber::formatInput($text)`             |
 | `formatPhone`         | Text → `e164`, `international` or `national`      | `formatPhone(input, format)`         | `PhoneNumber::parse($input)->format($format)` |
 | operator display name | Operator id → name, e.g. `yas` → `Yas Madagascar` | `OPERATOR_NAMES[id]`                 | `Operator::displayName()`                     |
 
@@ -27,10 +28,12 @@ nothing.
    - `0` is the national trunk prefix; `00` is the international prefix.
    - Spaces (including non-breaking and other Unicode spaces), `-`, `.`, `(` and `)` are
      ignored. A `+` is allowed only as the first character.
+   - A `(0)` written right after the country code is ignored: `+261 (0)34 12 345 67` is the same
+     number as `+261 34 12 345 67`.
    - Any other character (letters, `_`, full-width digits) is `INVALID_FORMAT`.
    - The 9 significant digits never start with `0`, so `034 12 345 6` (one digit short) is
      `INVALID_FORMAT`, not a 9-digit number with operator `03`.
-   - Input longer than 32 characters is `INVALID_FORMAT`, so parsers never scan unbounded text.
+   - Input longer than `plan.maxInputLength` (32) characters is `INVALID_FORMAT`, so parsers never scan unbounded text.
 3. **Operator codes 30–39 are mobile.** Assigned codes:
 
    | Code | Operator                        | Assigned    |
@@ -61,8 +64,16 @@ nothing.
 
    Any other format name is `INVALID_TYPE`.
 
-5. **Non-string input** is `INVALID_TYPE` for `parsePhone` and `formatPhone`;
-   `isValidPhone` never throws and returns `false`.
+5. **Input** is text, or a whole number read as its digits: a phone number stored as a number
+   loses its leading `0`, so `341234567` is `+261 34 12 345 67`. Any other type is `INVALID_TYPE`
+   for `parsePhone` and `formatPhone`; `isValidPhone` never throws and returns `false`.
+   A port also takes the value its own `parsePhone` returned (a parsed number) wherever a phone
+   number is read, so a number can be parsed once and formatted many times.
+6. **Typing in a field** (`formatPhoneInput`): the text typed so far, grouped as `formatPhone`
+   groups it. Only digits and a leading `+` are kept. Text starting with `+261` is international
+   (`+261 34 12`), text starting with `0` is national (`034 12`), and other digits are the
+   national number (`34 12`). At most 9 national digits are kept. It never throws, never checks the
+   operator, and nothing typed is `''`.
 
 ## Parsed value
 
@@ -104,3 +115,9 @@ area: null # for a geographic fixed number: { name: Toamasina, province: Toamasi
 - **37 on the ARTEC page.** The ARTEC web page does not list 37; the ITU communication of
   21 Oct 2022 assigns it to Orange Madagascar. The data follows the ITU communication, which
   is the later and formal notice.
+
+## Recorded decisions
+
+- **Forgiving input (rules 2 and 5).** On 2026-12-02 the project lead asked that developers need no
+  cleanup code: a `(0)` after the country code is ignored, and a whole number is read as its
+  digits. Other input rules are unchanged.

@@ -25,6 +25,7 @@
         "internationalPrefix",
         "trunkPrefix",
         "nationalNumberLength",
+        "maxInputLength",
         "grouping"
       ],
       "properties": {
@@ -38,6 +39,10 @@
           "$ref": "#/$defs/digits"
         },
         "nationalNumberLength": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxInputLength": {
           "type": "integer",
           "minimum": 1
         },

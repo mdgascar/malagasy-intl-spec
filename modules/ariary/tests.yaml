@@ -582,3 +582,67 @@
   input: '+1 500'
   error: INVALID_FORMAT
   note: 'only the minus sign is read'
+- fn: formatAriary
+  input: 1500
+  args: [{ 'symbolPostion': 'after' }]
+  error: INVALID_TYPE
+  note: 'an option that does not exist is an error, never ignored'
+- fn: formatFmg
+  input: 7500
+  args: [{ 'grouping': 'dot', 'colour': 'red' }]
+  error: INVALID_TYPE
+- fn: formatAriary
+  input: ' 1500 '
+  expected: "1\u00a0500\u00a0Ar"
+  note: 'spaces around a pasted value are ignored'
+- fn: formatAmountInput
+  input: ''
+  expected: ''
+  note: 'nothing typed yet'
+- fn: formatAmountInput
+  input: '1'
+  expected: '1'
+- fn: formatAmountInput
+  input: '1500'
+  expected: "1\u00a0500"
+- fn: formatAmountInput
+  input: '1500000'
+  expected: "1\u00a0500\u00a0000"
+- fn: formatAmountInput
+  input: '1500,5'
+  expected: "1\u00a0500,5"
+  note: 'the decimal comma is kept'
+- fn: formatAmountInput
+  input: '1500,'
+  expected: "1\u00a0500,"
+  note: 'a decimal comma typed last stays'
+- fn: formatAmountInput
+  input: ',5'
+  expected: '0,5'
+  note: 'a decimal comma typed first'
+- fn: formatAmountInput
+  input: 'Ar 1500'
+  expected: "1\u00a0500"
+  note: 'letters and symbols are dropped'
+- fn: formatAmountInput
+  input: '1 500'
+  expected: "1\u00a0500"
+  note: 'already grouped text stays grouped'
+- fn: formatAmountInput
+  input: '0012'
+  expected: '12'
+  note: 'leading zeros go'
+- fn: formatAmountInput
+  input: '1,5,0'
+  expected: '1,50'
+  note: 'a second decimal separator is dropped'
+- fn: formatAmountInput
+  input: '1500.5'
+  args: [{ 'decimal': 'dot' }]
+  expected: "1\u00a0500.5"
+  note: 'decimal dot option'
+- fn: formatAmountInput
+  input: '1500'
+  args: [{ 'grouping': 'dot' }]
+  expected: '1.500'
+  note: 'dot grouping option'

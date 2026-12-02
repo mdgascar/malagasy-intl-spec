@@ -61,6 +61,7 @@ dateTime:
 # minitra alina'. The prefix comes from the source; the minute form is a maintainer decision.
 time:
   prefix: "amin'ny"
+  hourWord: ora
   after: sy
   minuteWord: minitra
   source: https://github.com/mdgascar/malagasy-intl-spec/blob/dev/modules/date-time/README.md#recorded-decisions
@@ -77,6 +78,19 @@ dayParts:
 dayPartsSource:
   source: https://files.peacecorps.gov/multimedia/audio/languagelessons/madagascar/MG_Malagasy_Language_Lessons.pdf
   checked: 2026-11-29
+# The time zone of Madagascar (Indian/Antananarivo, EAT): UTC+3 all year, no daylight saving.
+# Text with a zone is an instant, read in this offset (rule 10).
+timeZone:
+  offsetMinutes: 180
+  source: https://en.wikipedia.org/wiki/Time_in_Madagascar
+  checked: 2026-12-02
+# A whole number between these two is Unix time in milliseconds (rule 11); outside them it is more
+# likely Unix seconds or a date number like 202611231430. 9 September 2001 to 1 January 2200.
+epoch:
+  minMilliseconds: 1000000000000
+  maxMilliseconds: 7258118400000
+  source: https://github.com/mdgascar/malagasy-intl-spec/blob/dev/modules/date-time/README.md#recorded-decisions
+  checked: 2026-12-02
 # maxReadLength: longest text parseDate reads, so a parser never scans unbounded input. The
 # longest formatted date, 'Alatsinainy 23 Septambra 2026', has 30 characters.
 limits:

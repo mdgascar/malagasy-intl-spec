@@ -1,12 +1,28 @@
-# Error codes shared by every language. Codegen turns this list into native constants.
+# Error codes shared by every language. `messages` are for end users (a form field), by locale;
+# the Malagasy wording is still to be given by the project lead. Codegen turns this list into native constants.
 # Tests reference these codes in `error:`; the validator rejects unknown codes.
 - code: INVALID_TYPE
   description: The input is not of the accepted type (for example a string or a non-integer where an integer is expected).
+  messages:
+    en: 'This value has the wrong type.'
+    fr: "Cette valeur n'a pas le bon type."
 - code: OUT_OF_RANGE
   description: The input has the right type but lies outside the supported range.
+  messages:
+    en: 'This value is outside the allowed range.'
+    fr: 'Cette valeur est hors des limites autorisées.'
 - code: INVALID_FORMAT
   description: The input text cannot be read as a value of this module (wrong characters or wrong length).
+  messages:
+    en: 'This value is not written in a format we can read.'
+    fr: "Cette valeur n'est pas écrite dans un format lisible."
 - code: UNKNOWN_OPERATOR
   description: The phone number is well formed but its operator code is not assigned to an operator.
+  messages:
+    en: 'This phone number prefix is not assigned to an operator.'
+    fr: "Ce préfixe de numéro n'est attribué à aucun opérateur."
 - code: PRECISION_LOSS
   description: The value is exact in the text but the port's number type cannot hold it exactly; ask for the exact text instead.
+  messages:
+    en: 'This number is too large to be kept exactly.'
+    fr: 'Ce nombre est trop grand pour être conservé exactement.'

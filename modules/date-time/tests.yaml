@@ -116,16 +116,8 @@
   error: INVALID_FORMAT
   note: 'input is ISO 8601 YYYY-MM-DD'
 - fn: formatDate
-  input: '2026-1-5'
-  error: INVALID_FORMAT
-  note: 'two-digit month and day'
-- fn: formatDate
   input: ''
   error: INVALID_FORMAT
-- fn: formatDate
-  input: '2026-11-23T10:00'
-  error: INVALID_FORMAT
-  note: 'dates only, no time'
 - fn: formatDate
   input: '0000-01-01'
   error: OUT_OF_RANGE
@@ -328,102 +320,99 @@
 # spellTime (rule 7): a time of day said in Malagasy. Maintainer decision 2026-11-29.
 - fn: spellTime
   input: '02:00'
-  expected: "amin'ny roa alina"
+  expected: "amin'ny roa ora alina"
   note: 'nothing follows the hour'
 - fn: spellTime
   input: '02:01'
-  expected: "amin'ny roa sy iray minitra alina"
+  expected: "amin'ny roa ora sy iray minitra alina"
   note: 'every minute is counted, with minitra'
 - fn: spellTime
   input: '04:05'
-  expected: "amin'ny efatra sy dimy minitra maraina"
+  expected: "amin'ny efatra ora sy dimy minitra maraina"
 - fn: spellTime
   input: '07:15'
-  expected: "amin'ny fito sy dimy ambin'ny folo minitra maraina"
+  expected: "amin'ny fito ora sy dimy ambin'ny folo minitra maraina"
   note: 'no fahefany: 15 is counted'
 - fn: spellTime
   input: '11:11'
-  expected: "amin'ny iraika ambin'ny folo sy iraika ambin'ny folo minitra maraina"
+  expected: "amin'ny iraika ambin'ny folo ora sy iraika ambin'ny folo minitra maraina"
 - fn: spellTime
   input: '12:00'
-  expected: "amin'ny roa ambin'ny folo atoandro"
+  expected: "amin'ny roa ambin'ny folo ora atoandro"
   note: 'noon is counted like other hours'
 - fn: spellTime
   input: '12:20'
-  expected: "amin'ny roa ambin'ny folo sy roapolo minitra atoandro"
+  expected: "amin'ny roa ambin'ny folo ora sy roapolo minitra atoandro"
 - fn: spellTime
   input: '14:00'
-  expected: "amin'ny roa tolakandro"
+  expected: "amin'ny roa ora tolakandro"
 - fn: spellTime
   input: '14:30'
-  expected: "amin'ny roa sy telopolo minitra tolakandro"
+  expected: "amin'ny roa ora sy telopolo minitra tolakandro"
   note: 'no sasany: 30 is counted'
 - fn: spellTime
   input: '17:45'
-  expected: "amin'ny dimy sy dimy amby efapolo minitra tolakandro"
+  expected: "amin'ny dimy ora sy dimy amby efapolo minitra tolakandro"
   note: 'no latsaka: 45 is counted'
 - fn: spellTime
   input: '18:21'
-  expected: "amin'ny enina sy iraika amby roapolo minitra hariva"
+  expected: "amin'ny enina ora sy iraika amby roapolo minitra hariva"
 - fn: spellTime
   input: '19:59'
-  expected: "amin'ny fito sy sivy amby dimampolo minitra hariva"
+  expected: "amin'ny fito ora sy sivy amby dimampolo minitra hariva"
 - fn: spellTime
   input: '20:10'
-  expected: "amin'ny valo sy folo minitra alina"
+  expected: "amin'ny valo ora sy folo minitra alina"
 - fn: spellTime
   input: '00:00'
-  expected: "amin'ny roa ambin'ny folo alina"
+  expected: "amin'ny roa ambin'ny folo ora alina"
   note: 'midnight is counted like other hours'
 - fn: spellTime
   input: '03:00'
-  expected: "amin'ny telo alina"
+  expected: "amin'ny telo ora alina"
 - fn: spellTime
   input: '03:59'
-  expected: "amin'ny telo sy sivy amby dimampolo minitra alina"
+  expected: "amin'ny telo ora sy sivy amby dimampolo minitra alina"
   note: 'alina until 3'
 - fn: spellTime
   input: '04:00'
-  expected: "amin'ny efatra maraina"
+  expected: "amin'ny efatra ora maraina"
   note: 'maraina from 4'
 - fn: spellTime
   input: '11:59'
-  expected: "amin'ny iraika ambin'ny folo sy sivy amby dimampolo minitra maraina"
+  expected: "amin'ny iraika ambin'ny folo ora sy sivy amby dimampolo minitra maraina"
 - fn: spellTime
   input: '13:00'
-  expected: "amin'ny iray tolakandro"
+  expected: "amin'ny iray ora tolakandro"
 - fn: spellTime
   input: '17:59'
-  expected: "amin'ny dimy sy sivy amby dimampolo minitra tolakandro"
+  expected: "amin'ny dimy ora sy sivy amby dimampolo minitra tolakandro"
 - fn: spellTime
   input: '18:00'
-  expected: "amin'ny enina hariva"
+  expected: "amin'ny enina ora hariva"
   note: 'hariva 18 and 19'
 - fn: spellTime
   input: '19:00'
-  expected: "amin'ny fito hariva"
+  expected: "amin'ny fito ora hariva"
 - fn: spellTime
   input: '20:00'
-  expected: "amin'ny valo alina"
+  expected: "amin'ny valo ora alina"
   note: 'alina again from 20'
 - fn: spellTime
   input: '23:45'
-  expected: "amin'ny iraika ambin'ny folo sy dimy amby efapolo minitra alina"
+  expected: "amin'ny iraika ambin'ny folo ora sy dimy amby efapolo minitra alina"
 - fn: spellTime
   input: '23:59'
-  expected: "amin'ny iraika ambin'ny folo sy sivy amby dimampolo minitra alina"
+  expected: "amin'ny iraika ambin'ny folo ora sy sivy amby dimampolo minitra alina"
 - fn: spellTime
   input: '7:05'
-  expected: "amin'ny fito sy dimy minitra maraina"
+  expected: "amin'ny fito ora sy dimy minitra maraina"
   note: 'a one-digit hour'
 - fn: spellTime
   input: { hour: 21, minute: 30 }
-  expected: "amin'ny sivy sy telopolo minitra alina"
+  expected: "amin'ny sivy ora sy telopolo minitra alina"
 - fn: spellTime
   input: '24:00'
-  error: INVALID_FORMAT
-- fn: spellTime
-  input: '14h30'
   error: INVALID_FORMAT
 - fn: spellTime
   input: { hour: 24, minute: 0 }
@@ -439,36 +428,36 @@
   error: INVALID_TYPE
 # parseTime (rule 8): the words back into hour and minute, only as spellTime writes them.
 - fn: parseTime
-  input: "amin'ny roa sy telopolo minitra tolakandro"
+  input: "amin'ny roa ora sy telopolo minitra tolakandro"
   expected: { hour: 14, minute: 30 }
 - fn: parseTime
-  input: "Amin'ny  dimy sy dimy amby efapolo MINITRA tolakandro"
+  input: "Amin'ny  dimy ORA sy dimy amby efapolo MINITRA tolakandro"
   expected: { hour: 17, minute: 45 }
   note: 'case and spacing do not matter'
 - fn: parseTime
-  input: 'fito sy dimy minitra maraina'
+  input: 'fito ora sy dimy minitra maraina'
   expected: { hour: 7, minute: 5 }
   note: "amin'ny may be left out"
 - fn: parseTime
-  input: "amin'ny roa ambin'ny folo alina"
+  input: "amin'ny roa ambin'ny folo ora alina"
   expected: { hour: 0, minute: 0 }
 - fn: parseTime
-  input: "amin'ny iraika ambin'ny folo sy sivy amby dimampolo minitra alina"
+  input: "amin'ny iraika ambin'ny folo ora sy sivy amby dimampolo minitra alina"
   expected: { hour: 23, minute: 59 }
 - fn: parseTime
-  input: "amin'ny roa sy telopolo minitra"
+  input: "amin'ny roa ora sy telopolo minitra"
   error: INVALID_FORMAT
   note: 'the part of the day is needed: 2:30 or 14:30'
 - fn: parseTime
-  input: "amin'ny roa sy sasany tolakandro"
+  input: "amin'ny roa sy sasany ora tolakandro"
   error: INVALID_FORMAT
   note: 'older form: sasany is not read'
 - fn: parseTime
-  input: "amin'ny telo latsaka fahefany maraina"
+  input: "amin'ny telo latsaka fahefany ora maraina"
   error: INVALID_FORMAT
   note: 'older form: latsaka and fahefany are not read'
 - fn: parseTime
-  input: "amin'ny roa sy telopolo tolakandro"
+  input: "amin'ny roa sy telopolo ora tolakandro"
   error: INVALID_FORMAT
   note: 'minitra is needed'
 - fn: parseTime
@@ -480,23 +469,23 @@
 # spellDateTime (rule 9): the date, then the time in words.
 - fn: spellDateTime
   input: '2026-11-23T14:30'
-  expected: "23 Novambra 2026 amin'ny roa sy telopolo minitra tolakandro"
+  expected: "23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro"
 - fn: spellDateTime
   input: '2026-11-23 07:15'
-  expected: "23 Novambra 2026 amin'ny fito sy dimy ambin'ny folo minitra maraina"
+  expected: "23 Novambra 2026 amin'ny fito ora sy dimy ambin'ny folo minitra maraina"
   note: 'a space may replace the T'
 - fn: spellDateTime
   input: '2026-11-23T14:30'
   args: ['full']
-  expected: "Alatsinainy 23 Novambra 2026 amin'ny roa sy telopolo minitra tolakandro"
+  expected: "Alatsinainy 23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro"
 - fn: spellDateTime
   input: '1960-06-26T10:00'
   args: ['full']
-  expected: "Alahady 26 Jona 1960 amin'ny folo maraina"
+  expected: "Alahady 26 Jona 1960 amin'ny folo ora maraina"
   note: 'independence day'
 - fn: spellDateTime
   input: { year: 2026, month: 11, day: 23, hour: 17, minute: 45 }
-  expected: "23 Novambra 2026 amin'ny dimy sy dimy amby efapolo minitra tolakandro"
+  expected: "23 Novambra 2026 amin'ny dimy ora sy dimy amby efapolo minitra tolakandro"
 - fn: spellDateTime
   input: '2026-11-23'
   error: INVALID_FORMAT
@@ -517,4 +506,231 @@
 - fn: spellDateTime
   input: '2026-11-23T14:30'
   args: ['weekly']
+  error: INVALID_TYPE
+- fn: formatDate
+  input: '2026-1-5'
+  expected: '5 Janoary 2026'
+  note: 'one-digit month and day'
+- fn: formatDate
+  input: '2026-11-23T14:30'
+  expected: '23 Novambra 2026'
+  note: 'a time after the date is ignored'
+- fn: formatDate
+  input: '2026-11-23 14:30:45'
+  expected: '23 Novambra 2026'
+  note: 'a space and seconds are ignored too'
+- fn: formatDate
+  input: '2026-11-23T25:00'
+  error: INVALID_FORMAT
+  note: 'the ignored time must still look like a time'
+- fn: parseDate
+  input: '23-11-2026'
+  expected: { year: 2026, month: 11, day: 23 }
+  note: 'numeric style with dashes'
+- fn: parseDate
+  input: '23.11.2026'
+  expected: { year: 2026, month: 11, day: 23 }
+  note: 'numeric style with dots'
+- fn: parseDate
+  input: '5.7.2026'
+  expected: { year: 2026, month: 7, day: 5 }
+- fn: spellTime
+  input: '14:30:45'
+  expected: "amin'ny roa ora sy telopolo minitra tolakandro"
+  note: 'seconds are dropped'
+- fn: spellTime
+  input: '14:30:59'
+  expected: "amin'ny roa ora sy telopolo minitra tolakandro"
+  note: 'seconds are never rounded'
+- fn: spellTime
+  input: '09h30'
+  expected: "amin'ny sivy ora sy telopolo minitra maraina"
+- fn: spellTime
+  input: '9h30'
+  expected: "amin'ny sivy ora sy telopolo minitra maraina"
+  note: 'h as the separator'
+- fn: spellTime
+  input: '14h'
+  expected: "amin'ny roa ora tolakandro"
+  note: 'hour only'
+- fn: spellTime
+  input: '14H30'
+  expected: "amin'ny roa ora sy telopolo minitra tolakandro"
+  note: 'case does not matter'
+- fn: spellTime
+  input: '14:30:60'
+  error: INVALID_FORMAT
+- fn: spellTime
+  input: '14h60'
+  error: INVALID_FORMAT
+- fn: spellTime
+  input: '25h'
+  error: INVALID_FORMAT
+- fn: spellDateTime
+  input: '2026-11-23T14:30:45'
+  expected: "23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro"
+  note: 'seconds are dropped'
+- fn: spellDateTime
+  input: '2026-11-23 14h30'
+  expected: "23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro"
+- fn: spellDateTime
+  input: '2026-1-5T9:05'
+  expected: "5 Janoary 2026 amin'ny sivy ora sy dimy minitra maraina"
+- fn: formatDate
+  input: '2026-11-23T14:30:00Z'
+  expected: '23 Novambra 2026'
+  note: 'a time zone: an instant, read in Madagascar time (UTC+3)'
+- fn: formatDate
+  input: '2026-11-23T22:30:00Z'
+  expected: '24 Novambra 2026'
+  note: '01:30 on the 24th in Madagascar: the day changes'
+- fn: formatDate
+  input: '2026-11-23T01:30:00+05:00'
+  expected: '22 Novambra 2026'
+  note: '23:30 on the 22nd in Madagascar'
+- fn: formatDate
+  input: '2026-11-23T10:00:00-05:00'
+  expected: '23 Novambra 2026'
+- fn: formatDate
+  input: '2026-11-23T23:00:00-05:00'
+  expected: '24 Novambra 2026'
+- fn: formatDate
+  input: '2026-11-23T14:30:00+03:00'
+  expected: '23 Novambra 2026'
+  note: '+03:00 is Madagascar time: nothing changes'
+- fn: formatDate
+  input: '2026-11-23T14:30+0300'
+  expected: '23 Novambra 2026'
+  note: 'the zone without a colon'
+- fn: formatDate
+  input: '2026-11-23T14:30+03'
+  expected: '23 Novambra 2026'
+  note: 'the zone with hours only'
+- fn: formatDate
+  input: '2026-11-23Z'
+  error: INVALID_FORMAT
+  note: 'a zone needs a time'
+- fn: formatDate
+  input: '2026-11-23T14:30+24:00'
+  error: INVALID_FORMAT
+  note: 'zone hours go from 00 to 23'
+- fn: formatDate
+  input: '2026-11-23T14:30+03:60'
+  error: INVALID_FORMAT
+  note: 'zone minutes go from 00 to 59'
+- fn: formatDate
+  input: '9999-12-31T22:00:00Z'
+  error: OUT_OF_RANGE
+  note: '01:00 on 1 January of year 10000 in Madagascar'
+- fn: spellTime
+  input: '14:30Z'
+  expected: "amin'ny dimy ora sy telopolo minitra tolakandro"
+  note: '17:30 in Madagascar'
+- fn: spellTime
+  input: '22:30:00Z'
+  expected: "amin'ny iray ora sy telopolo minitra alina"
+  note: '01:30 in Madagascar: the clock wraps past midnight'
+- fn: spellTime
+  input: '14:30+03:00'
+  expected: "amin'ny roa ora sy telopolo minitra tolakandro"
+- fn: spellTime
+  input: '9h30-05:00'
+  expected: "amin'ny dimy ora sy telopolo minitra tolakandro"
+  note: '17:30 in Madagascar'
+- fn: spellTime
+  input: '14:30+24:00'
+  error: INVALID_FORMAT
+- fn: spellDateTime
+  input: '2026-11-23T14:30:00Z'
+  expected: "23 Novambra 2026 amin'ny dimy ora sy telopolo minitra tolakandro"
+  note: '17:30 in Madagascar'
+- fn: spellDateTime
+  input: '2026-11-23T22:30:00Z'
+  expected: "24 Novambra 2026 amin'ny iray ora sy telopolo minitra alina"
+  note: 'the date moves with the time'
+- fn: spellDateTime
+  input: '2026-11-23T14:30:00+03:00'
+  expected: "23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro"
+- fn: parseTime
+  input: "amin'ny roa sy telopolo minitra tolakandro"
+  error: INVALID_FORMAT
+  note: 'ora is needed: the older form without it is not read'
+- fn: formatDate
+  input: 1764000000000
+  expected: '24 Novambra 2025'
+  note: 'a whole number from 100 000 000 000 is Unix milliseconds, read in Madagascar time'
+- fn: formatDate
+  input: 1764028800000
+  expected: '25 Novambra 2025'
+  note: '03:00 on the 25th in Madagascar'
+- fn: formatDate
+  input: 1000000000000
+  expected: '9 Septambra 2001'
+  note: 'the smallest timestamp that is read'
+- fn: formatDate
+  input: 7258118400000
+  expected: '1 Janoary 2200'
+  note: 'the largest timestamp that is read'
+- fn: formatDate
+  input: 7258118400001
+  error: INVALID_TYPE
+  note: 'beyond the window of rule 11'
+- fn: formatDate
+  input: 100000000000
+  error: INVALID_TYPE
+  note: 'before 2001: more likely something else than milliseconds'
+- fn: formatDate
+  input: 99999999999
+  error: INVALID_TYPE
+  note: 'probably Unix seconds or a number like 20261123: not guessed'
+- fn: formatDate
+  input: 1764000000
+  error: INVALID_TYPE
+  note: 'Unix seconds are refused: multiply by 1000'
+- fn: formatDate
+  input: 100000000000.5
+  error: INVALID_TYPE
+  note: 'a timestamp is a whole number'
+- fn: spellTime
+  input: 1764000000000
+  expected: "amin'ny fito ora hariva"
+  note: '19:00 in Madagascar'
+- fn: spellDateTime
+  input: 1764000000000
+  expected: "24 Novambra 2025 amin'ny fito ora hariva"
+- fn: formatDate
+  input: ' 2026-11-23 '
+  expected: '23 Novambra 2026'
+  note: 'spaces around a pasted value are ignored'
+- fn: spellTime
+  input: ' 14:30 '
+  expected: "amin'ny roa ora sy telopolo minitra tolakandro"
+- fn: parseDateTime
+  input: "23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro"
+  expected: { year: 2026, month: 11, day: 23, hour: 14, minute: 30 }
+- fn: parseDateTime
+  input: "Alatsinainy 23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro"
+  expected: { year: 2026, month: 11, day: 23, hour: 14, minute: 30 }
+  note: 'any date style'
+- fn: parseDateTime
+  input: "23/11/2026 amin'ny fito ora sy dimy minitra maraina"
+  expected: { year: 2026, month: 11, day: 23, hour: 7, minute: 5 }
+- fn: parseDateTime
+  input: "23 Novambra 2026 AMIN'NY roa ora tolakandro"
+  expected: { year: 2026, month: 11, day: 23, hour: 14, minute: 0 }
+  note: 'case does not matter'
+- fn: parseDateTime
+  input: '23 Novambra 2026'
+  error: INVALID_FORMAT
+  note: 'a date alone is not a date and a time'
+- fn: parseDateTime
+  input: "amin'ny roa ora tolakandro"
+  error: INVALID_FORMAT
+  note: 'a time alone is not a date and a time'
+- fn: parseDateTime
+  input: "30 Febroary 2026 amin'ny roa ora tolakandro"
+  error: INVALID_FORMAT
+  note: 'a day that does not exist'
+- fn: parseDateTime
+  input: 20261123
   error: INVALID_TYPE
