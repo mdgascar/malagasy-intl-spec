@@ -6,6 +6,8 @@ plan:
   internationalPrefix: '00'
   trunkPrefix: '0'
   nationalNumberLength: 9
+  # Longest text parsePhone reads: +261 (0)34 12 345 67 with separators fits; unbounded text never does.
+  maxInputLength: 32
   # +261 37 XX XXX XX, operator code, then 2, 3 and 2 digits.
   grouping: [2, 2, 3, 2]
   source: https://www.itu.int/dms_pub/itu-t/oth/02/02/T020200007F0002PDFF.pdf

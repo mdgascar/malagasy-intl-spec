@@ -33,7 +33,7 @@ nothing.
    - Any other character (letters, `_`, full-width digits) is `INVALID_FORMAT`.
    - The 9 significant digits never start with `0`, so `034 12 345 6` (one digit short) is
      `INVALID_FORMAT`, not a 9-digit number with operator `03`.
-   - Input longer than 32 characters is `INVALID_FORMAT`, so parsers never scan unbounded text.
+   - Input longer than `plan.maxInputLength` (32) characters is `INVALID_FORMAT`, so parsers never scan unbounded text.
 3. **Operator codes 30–39 are mobile.** Assigned codes:
 
    | Code | Operator                        | Assigned    |
