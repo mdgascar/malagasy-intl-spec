@@ -18,6 +18,7 @@ nothing.
 | ---------------- | ---------------------------------------- | ------------------------------ | -------------------------------------------------------------- |
 | `spell`          | Number → Malagasy words                  | `spell(n, options)`            | `NumberWords::spell($n, $system)` (int, float or decimal text) |
 | `spellOrdinal`   | Whole number → ordinal words (rule 14)   | `spellOrdinal(n, options)`     | `NumberWords::spellOrdinal($n, $system)`                       |
+| `parseOrdinal`   | Ordinal words → number (rule 16)         | `parseOrdinal(text, options)`  | `NumberWords::parseOrdinal($text)->value()`                    |
 | `parseWords`     | Words → number, or throws (rule 15)      | `parseWords(text, options)`    | `NumberWords::parse($text)->value()`, `->digits`               |
 | `safeParseWords` | Words → number or error code, no throw   | `safeParseWords(text, opts)`   | `NumberWords::safeParse($text)`                                |
 | `tryParseWords`  | Words → number, or nothing, never throws | `tryParseWords(text, options)` | `NumberWords::tryParse($text)` → `null`                        |
@@ -28,7 +29,8 @@ digits of any size.
 
 ## Rules
 
-1. **Zero** is `aotra`.
+1. **Zero** is `aotra`. A port also takes its arbitrary-size integer type when it has one
+   (JavaScript `bigint`), read as its exact digits.
 2. **Read from the smallest part upwards.** Units come before tens, tens before hundreds, and
    each larger group follows: `21` → `iraika amby roapolo` ("one over twenty").
 3. **Joining words depend on what the smaller part is added to:**
@@ -126,6 +128,15 @@ safatsiroa sy telo tsitamboisa sy roa lavitrisa sy iray alinkisa`.
       25 000 000 000 000 000 and 20 000 005 000 000 000), and the reader never guesses.
     - A number value that cannot hold the result exactly is `PRECISION_LOSS`, never a rounded
       value; `{ as: 'text' }` gives the exact decimal digits instead.
+
+16. **Reading an ordinal back** (`parseOrdinal`, `safeParseOrdinal`, `tryParseOrdinal`) gives the
+    whole number that `spellOrdinal` writes as these words, in either system: `fahatelo` → `3`,
+    `voalohany` → `1`, `fahiraika amby roapolo` → `21`. Like rule 15: case and spacing do not
+    matter, anything that `spellOrdinal` would not write is `INVALID_FORMAT`, and the `as` option
+    and `PRECISION_LOSS` work the same.
+
+17. **Options** are checked by name: an option that does not exist (`{ systm: 'standard' }`) is
+    `INVALID_TYPE`, never ignored. Text input ignores spaces before and after it (`2026`).
 
 ## Errors
 

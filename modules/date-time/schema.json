@@ -14,7 +14,9 @@
     "time",
     "dayParts",
     "dayPartsSource",
-    "dateTime"
+    "dateTime",
+    "timeZone",
+    "epoch"
   ],
   "$defs": {
     "name": {
@@ -147,7 +149,7 @@
       ],
       "type": "object",
       "unevaluatedProperties": false,
-      "required": ["prefix", "after", "minuteWord"],
+      "required": ["prefix", "hourWord", "after", "minuteWord"],
       "properties": {
         "prefix": {
           "type": "string",
@@ -162,7 +164,11 @@
           "pattern": "^[a-z' ]+$"
         },
         "source": true,
-        "checked": true
+        "checked": true,
+        "hourWord": {
+          "type": "string",
+          "pattern": "^[a-z' ]+$"
+        }
       }
     },
     "dayParts": {
@@ -209,6 +215,47 @@
         },
         "source": true,
         "checked": true
+      }
+    },
+    "timeZone": {
+      "allOf": [
+        {
+          "$ref": "../../schemas/source.schema.json"
+        }
+      ],
+      "type": "object",
+      "unevaluatedProperties": false,
+      "required": ["offsetMinutes"],
+      "properties": {
+        "offsetMinutes": {
+          "type": "integer",
+          "minimum": -720,
+          "maximum": 840
+        },
+        "source": true,
+        "checked": true
+      }
+    },
+    "epoch": {
+      "allOf": [
+        {
+          "$ref": "../../schemas/source.schema.json"
+        }
+      ],
+      "type": "object",
+      "unevaluatedProperties": false,
+      "required": ["minMilliseconds", "maxMilliseconds"],
+      "properties": {
+        "minMilliseconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source": true,
+        "checked": true,
+        "maxMilliseconds": {
+          "type": "integer",
+          "minimum": 1
+        }
       }
     }
   }

@@ -7,9 +7,10 @@ import { join } from 'node:path';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import {
+  ERRORS_FILE,
   MODULE_FILES,
-  ROOT_DIR,
   SCHEMAS_DIR,
+  findCheckedEntries,
   isoDate,
   listModules,
   moduleFile,
@@ -17,6 +18,8 @@ import {
   readJson,
   readTestVectors,
   readYaml,
+  sharedSchemaId,
+  type TestVector,
 } from '../lib/spec.ts';
 
 const SHARED_SCHEMAS = ['source', 'tests', 'errors'] as const;
@@ -29,66 +32,63 @@ for (const name of SHARED_SCHEMAS) {
   ajv.addSchema(readJson(join(SCHEMAS_DIR, `${name}.schema.json`)) as object);
 }
 
-function check(schemaOrId: string | object, data: unknown, label: string): void {
-  const validate =
-    typeof schemaOrId === 'string' ? ajv.getSchema(schemaOrId) : ajv.compile(schemaOrId);
-  if (validate === undefined) throw new Error(`Unknown schema for ${label}`);
+function check(validate: ReturnType<typeof ajv.compile>, data: unknown, label: string): void {
   if (validate(data)) return;
   for (const error of validate.errors ?? []) {
     problems.push(`${label}${error.instancePath}: ${error.message ?? 'invalid'}`);
   }
 }
 
-function checkDates(value: unknown, label: string): void {
-  if (Array.isArray(value)) {
-    value.forEach((item, index) => {
-      checkDates(item, `${label}/${String(index)}`);
-    });
-  } else if (value !== null && typeof value === 'object') {
-    for (const [key, inner] of Object.entries(value)) {
-      if (key === 'checked' && typeof inner === 'string' && inner > today) {
-        problems.push(`${label}: checked date ${inner} is in the future`);
-      }
-      checkDates(inner, `${label}/${key}`);
+function sharedSchema(name: (typeof SHARED_SCHEMAS)[number]): ReturnType<typeof ajv.compile> {
+  const validate = ajv.getSchema(sharedSchemaId(name));
+  if (validate === undefined) throw new Error(`Unknown shared schema ${name}`);
+  return validate;
+}
+
+function checkDates(data: unknown, label: string): void {
+  for (const entry of findCheckedEntries(data, label)) {
+    if (entry.checked > today) {
+      problems.push(`${entry.path}: checked date ${entry.checked} is in the future`);
     }
   }
 }
 
-const errorsFile = join(ROOT_DIR, 'errors.yaml');
-check(
-  'https://github.com/mdgascar/malagasy-intl-spec/schemas/errors.schema.json',
-  readYaml(errorsFile),
-  'errors.yaml',
-);
-const knownCodes = new Set(readErrors().map((error) => error.code));
-
-for (const module of listModules()) {
-  const missing = MODULE_FILES.filter((file) => !existsSync(moduleFile(module, file)));
-  if (missing.length > 0) {
-    problems.push(`modules/${module}: missing ${missing.join(', ')}`);
-    continue;
-  }
-  const data = readYaml(moduleFile(module, 'data.yaml'));
-  check(readJson(moduleFile(module, 'schema.json')) as object, data, `modules/${module}/data.yaml`);
-  checkDates(data, `modules/${module}/data.yaml`);
-
-  const vectors = readTestVectors(module);
-  check(
-    'https://github.com/mdgascar/malagasy-intl-spec/schemas/tests.schema.json',
-    vectors,
-    `modules/${module}/tests.yaml`,
-  );
+function checkErrorCodes(
+  vectors: readonly TestVector[],
+  knownCodes: ReadonlySet<string>,
+  label: string,
+): void {
   vectors.forEach((vector, index) => {
     if (vector.error !== undefined && !knownCodes.has(vector.error)) {
-      problems.push(
-        `modules/${module}/tests.yaml/${String(index)}: unknown error code ${vector.error}`,
-      );
+      problems.push(`${label}/${String(index)}: unknown error code ${vector.error}`);
     }
   });
 }
+
+function checkModule(module: string, knownCodes: ReadonlySet<string>): void {
+  const missing = MODULE_FILES.filter((file) => !existsSync(moduleFile(module, file)));
+  if (missing.length > 0) {
+    problems.push(`modules/${module}: missing ${missing.join(', ')}`);
+    return;
+  }
+  const dataLabel = `modules/${module}/data.yaml`;
+  const data = readYaml(moduleFile(module, 'data.yaml'));
+  check(ajv.compile(readJson(moduleFile(module, 'schema.json')) as object), data, dataLabel);
+  checkDates(data, dataLabel);
+
+  const vectorsLabel = `modules/${module}/tests.yaml`;
+  const vectors = readTestVectors(module);
+  check(sharedSchema('tests'), vectors, vectorsLabel);
+  checkErrorCodes(vectors, knownCodes, vectorsLabel);
+}
+
+check(sharedSchema('errors'), readYaml(ERRORS_FILE), 'errors.yaml');
+const knownCodes = new Set(readErrors().map((error) => error.code));
+const modules = listModules();
+for (const module of modules) checkModule(module, knownCodes);
 
 if (problems.length > 0) {
   console.error(`Spec validation failed:\n- ${problems.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`Spec valid: ${listModules().join(', ')}`);
+console.log(`Spec valid: ${modules.join(', ')}`);

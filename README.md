@@ -31,9 +31,31 @@ VERSION              spec version, tagged vX.Y.Z on release
 errors.yaml          error codes shared by every language
 modules/<name>/      README.md · data.yaml · schema.json · tests.yaml
 schemas/             source, tests and errors JSON Schemas
-tools/               validate, stale-data, new-module (dev only)
+tools/               validate, stale-data, style-check, new-module (dev only)
 docs/adr/            architecture decisions
 ```
+
+## The one-stop facade
+
+Each port also gives one object with every writer and the app's settings built in, so a project
+chooses once and calls plain functions everywhere. It adds no behaviour: each method calls the
+module function with the setting, and the module rules decide the result.
+
+| Method        | Calls               | Setting it uses                      |
+| ------------- | ------------------- | ------------------------------------ |
+| `words`       | `spell`             | `system`                             |
+| `ordinal`     | `spellOrdinal`      | `system`                             |
+| `money`       | `formatAriary`      | `ariary` (grouping, decimal, symbol) |
+| `phone`       | `formatPhone`       | `phoneFormat`, default `national`    |
+| `date`        | `formatDate`        | `dateStyle`                          |
+| `time`        | `spellTime`         | none                                 |
+| `dateTime`    | `spellDateTime`     | `dateStyle`                          |
+| `phoneInput`  | `formatPhoneInput`  | none                                 |
+| `amountInput` | `formatAmountInput` | `ariary` (grouping, decimal)         |
+| `error`       | `describeError`     | none; the locale is an argument      |
+
+JavaScript: `createMalagasy(settings)`. PHP: `new Malagasy(...)`. A setting that does not exist
+is `INVALID_TYPE` in JavaScript; PHP types make it impossible. Decided on 2026-12-02.
 
 ## Implementations
 
