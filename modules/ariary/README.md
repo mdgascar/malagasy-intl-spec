@@ -10,16 +10,17 @@ is set by the rules and test vectors here. Parsers (text typed by users → valu
 `parse` throws, `safeParse` returns the value or the error code, `tryParse` returns the value or
 nothing.
 
-| Function          | Does                                            | JavaScript                                    | PHP                                                                     |
-| ----------------- | ----------------------------------------------- | --------------------------------------------- | ----------------------------------------------------------------------- |
-| `formatAriary`    | Amount → `1 500 Ar` (grouping, symbol position) | `formatAriary(amount, options)`               | `Ariary::fromInt($amount)->format(...)`, `Ariary::fromText($text)`      |
-| `parseAriary`     | Text → amount, or throws                        | `parseAriary(text, options)`                  | `Ariary::parse($text, ...)->amount()`, `->digits`                       |
-| `safeParseAriary` | Text → amount or error code, never throws       | `safeParseAriary(text, options)`              | `Ariary::safeParse($text, ...)`                                         |
-| `tryParseAriary`  | Text → amount, or nothing, never throws         | `tryParseAriary(text, options)` → `undefined` | `Ariary::tryParse($text, ...)` → `null`                                 |
-| `spellAriary`     | Amount → Malagasy words + `ariary`              | `spellAriary(amount, options)`                | `Ariary::fromInt($amount)->spell(...)`, `Ariary::spellText($text, ...)` |
-| `fmgToAriary`     | Old francs → Ariary (5 FMG = 1 Ar)              | `fmgToAriary(francs)`                         | `Ariary::fromFmg($francs)->amount()`, `->digits`                        |
-| `ariaryToFmg`     | Ariary → old francs                             | `ariaryToFmg(amount)`                         | `Ariary::fromInt($amount)->toFmg()`, `->toFmgDigits()`                  |
-| `formatFmg`       | Francs → `Fmg 7 500`                            | `formatFmg(francs, options)`                  | `Ariary::formatFmg($francs, ...)`                                       |
+| Function            | Does                                            | JavaScript                                    | PHP                                                                     |
+| ------------------- | ----------------------------------------------- | --------------------------------------------- | ----------------------------------------------------------------------- |
+| `formatAriary`      | Amount → `1 500 Ar` (grouping, symbol position) | `formatAriary(amount, options)`               | `Ariary::fromInt($amount)->format(...)`, `Ariary::fromText($text)`      |
+| `formatAmountInput` | Text being typed → grouped (rule 7)             | `formatAmountInput(text, options)`            | `Ariary::formatInput($text, $grouping, $decimal)`                       |
+| `parseAriary`       | Text → amount, or throws                        | `parseAriary(text, options)`                  | `Ariary::parse($text, ...)->amount()`, `->digits`                       |
+| `safeParseAriary`   | Text → amount or error code, never throws       | `safeParseAriary(text, options)`              | `Ariary::safeParse($text, ...)`                                         |
+| `tryParseAriary`    | Text → amount, or nothing, never throws         | `tryParseAriary(text, options)` → `undefined` | `Ariary::tryParse($text, ...)` → `null`                                 |
+| `spellAriary`       | Amount → Malagasy words + `ariary`              | `spellAriary(amount, options)`                | `Ariary::fromInt($amount)->spell(...)`, `Ariary::spellText($text, ...)` |
+| `fmgToAriary`       | Old francs → Ariary (5 FMG = 1 Ar)              | `fmgToAriary(francs)`                         | `Ariary::fromFmg($francs)->amount()`, `->digits`                        |
+| `ariaryToFmg`       | Ariary → old francs                             | `ariaryToFmg(amount)`                         | `Ariary::fromInt($amount)->toFmg()`, `->toFmgDigits()`                  |
+| `formatFmg`         | Francs → `Fmg 7 500`                            | `formatFmg(francs, options)`                  | `Ariary::formatFmg($francs, ...)`                                       |
 
 ## Rules
 
@@ -98,6 +99,16 @@ nothing.
    binary rounding artefact such as `0.35000000000000003`). Francs may be decimal too. A result
    a number value cannot hold exactly is `PRECISION_LOSS`; `{ as: 'text' }` gives the exact
    digits. `formatFmg` uses the same layout with the symbol `Fmg`.
+
+7. **Typing in a field** (`formatAmountInput`): the text typed so far, grouped as `formatAriary`
+   groups it, so a field can format as the user types. Only digits and the `decimal` separator
+   are kept (letters, the symbol and other separators are dropped; a second decimal separator
+   is dropped), leading zeros go (`0012` → `12`), a decimal separator typed first becomes `0,`,
+   and a decimal separator typed last stays: `1500,` → `1 500,`. It never throws; nothing typed
+   is `''`. It takes the `grouping` and `decimal` options of rule 3.
+
+8. **Options** are checked by name: an option that does not exist (`{ symbolPostion: 'after' }`)
+   is `INVALID_TYPE`, never ignored. Text amounts ignore spaces before and after them.
 
 ## Sources
 

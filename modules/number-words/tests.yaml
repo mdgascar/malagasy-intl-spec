@@ -626,3 +626,64 @@
   input: 'roa'
   args: [{ 'as': 'bigint' }]
   error: INVALID_TYPE
+- fn: spell
+  input: 2026
+  args: [{ 'systm': 'standard' }]
+  error: INVALID_TYPE
+  note: 'an option that does not exist is an error, never ignored'
+- fn: spellOrdinal
+  input: 3
+  args: [{ 'systm': 'standard' }]
+  error: INVALID_TYPE
+- fn: spell
+  input: ' 2026 '
+  expected: 'enina amby roapolo sy roa arivo'
+  note: 'spaces around a pasted value are ignored'
+- fn: spellOrdinal
+  input: ' 3 '
+  expected: 'fahatelo'
+- fn: parseOrdinal
+  input: 'fahatelo'
+  expected: 3
+- fn: parseOrdinal
+  input: 'voalohany'
+  expected: 1
+- fn: parseOrdinal
+  input: 'faharoa'
+  expected: 2
+- fn: parseOrdinal
+  input: 'fahefatra'
+  expected: 4
+  note: 'fah before a vowel'
+- fn: parseOrdinal
+  input: "fahiraika ambin'ny folo"
+  expected: 11
+- fn: parseOrdinal
+  input: 'fahiraika amby roapolo'
+  expected: 21
+- fn: parseOrdinal
+  input: 'fahenina amby roapolo sy roa arivo'
+  expected: 2026
+- fn: parseOrdinal
+  input: '  FAHATELO '
+  expected: 3
+  note: 'case and spacing do not matter'
+- fn: parseOrdinal
+  input: 'fahatelo safatsiroa'
+  expected: 30000000
+  note: 'the traditional system is read too'
+- fn: parseOrdinal
+  input: 'telo'
+  error: INVALID_FORMAT
+  note: 'a cardinal is not an ordinal'
+- fn: parseOrdinal
+  input: 'fahaaotra'
+  error: INVALID_FORMAT
+  note: 'there is no zeroth'
+- fn: parseOrdinal
+  input: 'fahadimy amby roanjato'
+  error: INVALID_FORMAT
+  note: 'not what spellOrdinal writes'
+- fn: parseOrdinal
+  input: 3
+  error: INVALID_TYPE

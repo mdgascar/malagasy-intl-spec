@@ -655,3 +655,74 @@
   input: "amin'ny roa sy telopolo minitra tolakandro"
   error: INVALID_FORMAT
   note: 'ora is needed: the older form without it is not read'
+- fn: formatDate
+  input: 1764000000000
+  expected: '24 Novambra 2025'
+  note: 'a whole number from 100 000 000 000 is Unix milliseconds, read in Madagascar time'
+- fn: formatDate
+  input: 1764028800000
+  expected: '25 Novambra 2025'
+  note: '03:00 on the 25th in Madagascar'
+- fn: formatDate
+  input: 100000000000
+  expected: '3 Martsa 1973'
+  note: 'the smallest timestamp that is read'
+- fn: formatDate
+  input: 99999999999
+  error: INVALID_TYPE
+  note: 'probably Unix seconds or a number like 20261123: not guessed'
+- fn: formatDate
+  input: 1764000000
+  error: INVALID_TYPE
+  note: 'Unix seconds are refused: multiply by 1000'
+- fn: formatDate
+  input: 100000000000.5
+  error: INVALID_TYPE
+  note: 'a timestamp is a whole number'
+- fn: formatDate
+  input: 253402300800000
+  error: OUT_OF_RANGE
+  note: '1 January of year 10000'
+- fn: spellTime
+  input: 1764000000000
+  expected: "amin'ny fito ora hariva"
+  note: '19:00 in Madagascar'
+- fn: spellDateTime
+  input: 1764000000000
+  expected: "24 Novambra 2025 amin'ny fito ora hariva"
+- fn: formatDate
+  input: ' 2026-11-23 '
+  expected: '23 Novambra 2026'
+  note: 'spaces around a pasted value are ignored'
+- fn: spellTime
+  input: ' 14:30 '
+  expected: "amin'ny roa ora sy telopolo minitra tolakandro"
+- fn: parseDateTime
+  input: "23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro"
+  expected: { year: 2026, month: 11, day: 23, hour: 14, minute: 30 }
+- fn: parseDateTime
+  input: "Alatsinainy 23 Novambra 2026 amin'ny roa ora sy telopolo minitra tolakandro"
+  expected: { year: 2026, month: 11, day: 23, hour: 14, minute: 30 }
+  note: 'any date style'
+- fn: parseDateTime
+  input: "23/11/2026 amin'ny fito ora sy dimy minitra maraina"
+  expected: { year: 2026, month: 11, day: 23, hour: 7, minute: 5 }
+- fn: parseDateTime
+  input: "23 Novambra 2026 AMIN'NY roa ora tolakandro"
+  expected: { year: 2026, month: 11, day: 23, hour: 14, minute: 0 }
+  note: 'case does not matter'
+- fn: parseDateTime
+  input: '23 Novambra 2026'
+  error: INVALID_FORMAT
+  note: 'a date alone is not a date and a time'
+- fn: parseDateTime
+  input: "amin'ny roa ora tolakandro"
+  error: INVALID_FORMAT
+  note: 'a time alone is not a date and a time'
+- fn: parseDateTime
+  input: "30 Febroary 2026 amin'ny roa ora tolakandro"
+  error: INVALID_FORMAT
+  note: 'a day that does not exist'
+- fn: parseDateTime
+  input: 20261123
+  error: INVALID_TYPE

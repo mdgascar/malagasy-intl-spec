@@ -15,6 +15,7 @@ nothing.
 | `safeParsePhone`      | Text → parsed value or error code, never throws   | `safeParsePhone(input)`              | `PhoneNumber::safeParse($input)`              |
 | `tryParsePhone`       | Text → parsed value, or nothing, never throws     | `tryParsePhone(input)` → `undefined` | `PhoneNumber::tryParse($input)` → `null`      |
 | `isValidPhone`        | Any value → `true`/`false`, never throws          | `isValidPhone(input)`                | `PhoneNumber::isValid($input)`                |
+| `formatPhoneInput`    | Text being typed → grouped (rule 6)               | `formatPhoneInput(text)`             | `PhoneNumber::formatInput($text)`             |
 | `formatPhone`         | Text → `e164`, `international` or `national`      | `formatPhone(input, format)`         | `PhoneNumber::parse($input)->format($format)` |
 | operator display name | Operator id → name, e.g. `yas` → `Yas Madagascar` | `OPERATOR_NAMES[id]`                 | `Operator::displayName()`                     |
 
@@ -66,6 +67,13 @@ nothing.
 5. **Input** is text, or a whole number read as its digits: a phone number stored as a number
    loses its leading `0`, so `341234567` is `+261 34 12 345 67`. Any other type is `INVALID_TYPE`
    for `parsePhone` and `formatPhone`; `isValidPhone` never throws and returns `false`.
+   A port also takes the value its own `parsePhone` returned (a parsed number) wherever a phone
+   number is read, so a number can be parsed once and formatted many times.
+6. **Typing in a field** (`formatPhoneInput`): the text typed so far, grouped as `formatPhone`
+   groups it. Only digits and a leading `+` are kept. Text starting with `+261` is international
+   (`+261 34 12`), text starting with `0` is national (`034 12`), and other digits are the
+   national number (`34 12`). At most 9 national digits are kept. It never throws, never checks the
+   operator, and nothing typed is `''`.
 
 ## Parsed value
 

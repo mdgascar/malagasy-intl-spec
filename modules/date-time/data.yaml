@@ -84,6 +84,12 @@ timeZone:
   offsetMinutes: 180
   source: https://en.wikipedia.org/wiki/Time_in_Madagascar
   checked: 2026-12-02
+# A whole number from here up is Unix time in milliseconds (rule 11); below it, it is more likely
+# Unix seconds or a number like 20261123, so the library refuses it. 3 March 1973.
+epoch:
+  minMilliseconds: 100000000000
+  source: https://github.com/mdgascar/malagasy-intl-spec/blob/dev/modules/date-time/README.md#recorded-decisions
+  checked: 2026-12-02
 # maxReadLength: longest text parseDate reads, so a parser never scans unbounded input. The
 # longest formatted date, 'Alatsinainy 23 Septambra 2026', has 30 characters.
 limits:

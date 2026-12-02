@@ -15,7 +15,8 @@
     "dayParts",
     "dayPartsSource",
     "dateTime",
-    "timeZone"
+    "timeZone",
+    "epoch"
   ],
   "$defs": {
     "name": {
@@ -230,6 +231,24 @@
           "type": "integer",
           "minimum": -720,
           "maximum": 840
+        },
+        "source": true,
+        "checked": true
+      }
+    },
+    "epoch": {
+      "allOf": [
+        {
+          "$ref": "../../schemas/source.schema.json"
+        }
+      ],
+      "type": "object",
+      "unevaluatedProperties": false,
+      "required": ["minMilliseconds"],
+      "properties": {
+        "minMilliseconds": {
+          "type": "integer",
+          "minimum": 1
         },
         "source": true,
         "checked": true
