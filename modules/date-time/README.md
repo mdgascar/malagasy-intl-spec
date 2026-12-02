@@ -134,11 +134,13 @@ instant, so the day can change: `2026-11-23T22:30:00Z` is 24 November, 01:30. `+
 nothing. A zone outside the allowed hours and minutes is `INVALID_FORMAT`. A native date or
 time (JavaScript `Date`, PHP `DateTimeInterface`) is read in its own local fields, as before.
 
-**Rule 11.** **Timestamps.** A whole number from `epoch.minMilliseconds` (100 000 000 000, 3 March 1973) up is Unix time **in milliseconds** and is read in Madagascar time (rule 10): the number of
-`Date.now()` in JavaScript. `1764000000000` is 24 November 2025, 19:00. Smaller whole numbers are
-`INVALID_TYPE`, because they are probably Unix seconds (multiply by 1000) or a number such as
-`20261123`, and the library never guesses; a number with decimals is `INVALID_TYPE`; a date
-beyond year 9999 is `OUT_OF_RANGE`. This applies to `formatDate`, `spellTime` and `spellDateTime`.
+**Rule 11.** **Timestamps.** A whole number from `epoch.minMilliseconds` (1 000 000 000 000, 9
+September 2001) to `epoch.maxMilliseconds` (7 258 118 400 000, 1 January 2200) is Unix time **in
+milliseconds** and is read in Madagascar time (rule 10): the number of `Date.now()` in JavaScript.
+`1764000000000` is 24 November 2025, 19:00. Any other number is `INVALID_TYPE`, because it is
+probably Unix seconds (multiply by 1000) or a number such as `20261123` or `202611231430`, and
+the library never guesses; a number with decimals is `INVALID_TYPE` too. This applies to
+`formatDate`, `spellTime` and `spellDateTime`.
 
 **Rule 12.** **Reading a date and time** (`parseDateTime`, `safeParseDateTime`, `tryParseDateTime`):
 what `spellDateTime` writes, in any style of rule 4, back to `{ year, month, day, hour, minute }`.
@@ -183,7 +185,8 @@ time, or no `amin'ny`, is `INVALID_FORMAT`. With a `style`, only that style is r
   instant read in Madagascar time (UTC+3, fixed, no daylight saving), so a `toISOString()` value
   needs no conversion.
 - **Timestamps (rule 11).** On 2026-12-02 the project lead asked for `formatDate(Date.now())` to work.
-  Only whole numbers from 100 000 000 000 are read, as milliseconds; seconds are not guessed.
+  Only whole numbers between 2001 and 2200 are read, as milliseconds: seconds and date numbers
+  such as `202611231430` are not guessed.
 
 - **Minutes and parts of the day (rule 7).** The source gives `amin'ny` and the hour. On
   2026-11-29 the project lead set the rest, replacing the decision of 2026-11-27: every minute

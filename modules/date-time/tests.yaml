@@ -664,9 +664,21 @@
   expected: '25 Novambra 2025'
   note: '03:00 on the 25th in Madagascar'
 - fn: formatDate
-  input: 100000000000
-  expected: '3 Martsa 1973'
+  input: 1000000000000
+  expected: '9 Septambra 2001'
   note: 'the smallest timestamp that is read'
+- fn: formatDate
+  input: 7258118400000
+  expected: '1 Janoary 2200'
+  note: 'the largest timestamp that is read'
+- fn: formatDate
+  input: 7258118400001
+  error: INVALID_TYPE
+  note: 'beyond the window of rule 11'
+- fn: formatDate
+  input: 100000000000
+  error: INVALID_TYPE
+  note: 'before 2001: more likely something else than milliseconds'
 - fn: formatDate
   input: 99999999999
   error: INVALID_TYPE
@@ -679,10 +691,6 @@
   input: 100000000000.5
   error: INVALID_TYPE
   note: 'a timestamp is a whole number'
-- fn: formatDate
-  input: 253402300800000
-  error: OUT_OF_RANGE
-  note: '1 January of year 10000'
 - fn: spellTime
   input: 1764000000000
   expected: "amin'ny fito ora hariva"

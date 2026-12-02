@@ -84,10 +84,11 @@ timeZone:
   offsetMinutes: 180
   source: https://en.wikipedia.org/wiki/Time_in_Madagascar
   checked: 2026-12-02
-# A whole number from here up is Unix time in milliseconds (rule 11); below it, it is more likely
-# Unix seconds or a number like 20261123, so the library refuses it. 3 March 1973.
+# A whole number between these two is Unix time in milliseconds (rule 11); outside them it is more
+# likely Unix seconds or a date number like 202611231430. 9 September 2001 to 1 January 2200.
 epoch:
-  minMilliseconds: 100000000000
+  minMilliseconds: 1000000000000
+  maxMilliseconds: 7258118400000
   source: https://github.com/mdgascar/malagasy-intl-spec/blob/dev/modules/date-time/README.md#recorded-decisions
   checked: 2026-12-02
 # maxReadLength: longest text parseDate reads, so a parser never scans unbounded input. The

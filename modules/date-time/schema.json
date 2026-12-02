@@ -244,14 +244,18 @@
       ],
       "type": "object",
       "unevaluatedProperties": false,
-      "required": ["minMilliseconds"],
+      "required": ["minMilliseconds", "maxMilliseconds"],
       "properties": {
         "minMilliseconds": {
           "type": "integer",
           "minimum": 1
         },
         "source": true,
-        "checked": true
+        "checked": true,
+        "maxMilliseconds": {
+          "type": "integer",
+          "minimum": 1
+        }
       }
     }
   }
