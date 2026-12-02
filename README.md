@@ -31,7 +31,7 @@ VERSION              spec version, tagged vX.Y.Z on release
 errors.yaml          error codes shared by every language
 modules/<name>/      README.md · data.yaml · schema.json · tests.yaml
 schemas/             source, tests and errors JSON Schemas
-tools/               validate, stale-data, new-module (dev only)
+tools/               validate, stale-data, style-check, new-module (dev only)
 docs/adr/            architecture decisions
 ```
 
