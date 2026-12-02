@@ -14,7 +14,8 @@
     "time",
     "dayParts",
     "dayPartsSource",
-    "dateTime"
+    "dateTime",
+    "timeZone"
   ],
   "$defs": {
     "name": {
@@ -147,7 +148,7 @@
       ],
       "type": "object",
       "unevaluatedProperties": false,
-      "required": ["prefix", "after", "minuteWord"],
+      "required": ["prefix", "hourWord", "after", "minuteWord"],
       "properties": {
         "prefix": {
           "type": "string",
@@ -162,7 +163,11 @@
           "pattern": "^[a-z' ]+$"
         },
         "source": true,
-        "checked": true
+        "checked": true,
+        "hourWord": {
+          "type": "string",
+          "pattern": "^[a-z' ]+$"
+        }
       }
     },
     "dayParts": {
@@ -206,6 +211,25 @@
         "pattern": {
           "type": "string",
           "pattern": "\\{1\\}.*\\{0\\}|\\{0\\}.*\\{1\\}"
+        },
+        "source": true,
+        "checked": true
+      }
+    },
+    "timeZone": {
+      "allOf": [
+        {
+          "$ref": "../../schemas/source.schema.json"
+        }
+      ],
+      "type": "object",
+      "unevaluatedProperties": false,
+      "required": ["offsetMinutes"],
+      "properties": {
+        "offsetMinutes": {
+          "type": "integer",
+          "minimum": -720,
+          "maximum": 840
         },
         "source": true,
         "checked": true
