@@ -431,11 +431,11 @@
   input: "amin'ny roa ora sy telopolo minitra tolakandro"
   expected: { hour: 14, minute: 30 }
 - fn: parseTime
-  input: "Amin'ny  dimy sy dimy amby efapolo MINITRA tolakandro"
+  input: "Amin'ny  dimy ORA sy dimy amby efapolo MINITRA tolakandro"
   expected: { hour: 17, minute: 45 }
   note: 'case and spacing do not matter'
 - fn: parseTime
-  input: 'fito sy dimy minitra maraina'
+  input: 'fito ora sy dimy minitra maraina'
   expected: { hour: 7, minute: 5 }
   note: "amin'ny may be left out"
 - fn: parseTime
