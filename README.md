@@ -41,16 +41,18 @@ Each port also gives one object with every writer and the app's settings built i
 chooses once and calls plain functions everywhere. It adds no behaviour: each method calls the
 module function with the setting, and the module rules decide the result.
 
-| Method     | Calls           | Setting it uses                      |
-| ---------- | --------------- | ------------------------------------ |
-| `words`    | `spell`         | `system`                             |
-| `ordinal`  | `spellOrdinal`  | `system`                             |
-| `money`    | `formatAriary`  | `ariary` (grouping, decimal, symbol) |
-| `phone`    | `formatPhone`   | `phoneFormat`, default `national`    |
-| `date`     | `formatDate`    | `dateStyle`                          |
-| `time`     | `spellTime`     | none                                 |
-| `dateTime` | `spellDateTime` | `dateStyle`                          |
-| `error`    | `describeError` | none; the locale is an argument      |
+| Method        | Calls               | Setting it uses                      |
+| ------------- | ------------------- | ------------------------------------ |
+| `words`       | `spell`             | `system`                             |
+| `ordinal`     | `spellOrdinal`      | `system`                             |
+| `money`       | `formatAriary`      | `ariary` (grouping, decimal, symbol) |
+| `phone`       | `formatPhone`       | `phoneFormat`, default `national`    |
+| `date`        | `formatDate`        | `dateStyle`                          |
+| `time`        | `spellTime`         | none                                 |
+| `dateTime`    | `spellDateTime`     | `dateStyle`                          |
+| `phoneInput`  | `formatPhoneInput`  | none                                 |
+| `amountInput` | `formatAmountInput` | `ariary` (grouping, decimal)         |
+| `error`       | `describeError`     | none; the locale is an argument      |
 
 JavaScript: `createMalagasy(settings)`. PHP: `new Malagasy(...)`. A setting that does not exist
 is `INVALID_TYPE` in JavaScript; PHP types make it impossible. Decided on 2026-12-02.
