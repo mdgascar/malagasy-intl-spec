@@ -28,7 +28,8 @@ digits of any size.
 
 ## Rules
 
-1. **Zero** is `aotra`.
+1. **Zero** is `aotra`. A port also takes its arbitrary-size integer type when it has one
+   (JavaScript `bigint`), read as its exact digits.
 2. **Read from the smallest part upwards.** Units come before tens, tens before hundreds, and
    each larger group follows: `21` → `iraika amby roapolo` ("one over twenty").
 3. **Joining words depend on what the smaller part is added to:**

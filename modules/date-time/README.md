@@ -31,13 +31,17 @@ and reading the ISO weekday of a date object (`MalagasyDate->isoWeekday()` in PH
 ## Rules
 
 1. **Input** is a calendar date, never a time:
-   - text in ISO 8601 form `YYYY-MM-DD` (`2026-11-23`), or
+   - text in ISO 8601 form `YYYY-MM-DD` (`2026-11-23`); the month and the day may have one digit
+     (`2026-1-5`). Text from a database or an API may carry a time after a `T` or a space
+     (`2026-11-23T14:30`, `2026-11-23 14:30:45`): the time is ignored here, only the date is
+     read. A time zone (`Z`, `+03:00`) is `INVALID_FORMAT`: the local date depends on the zone,
+     so pass a native date or write the date without it; or
    - calendar fields `{ year, month, day }`; ports may also accept their native date type
      (JavaScript `Date`, read in its local calendar fields; PHP `DateTimeInterface`).
 2. **Years 1 to 9999.** Other years are `OUT_OF_RANGE`.
 3. **Impossible dates** (`2026-02-30`, `2023-02-29`): `INVALID_FORMAT` for text,
-   `OUT_OF_RANGE` for calendar fields. Text in any other shape (`26/06/1960`, `2026-1-5`, with a
-   time) is `INVALID_FORMAT`. Anything else is `INVALID_TYPE`.
+   `OUT_OF_RANGE` for calendar fields. Text in any other shape (`26/06/1960`, with a time zone)
+   is `INVALID_FORMAT`. Anything else is `INVALID_TYPE`.
 4. **Styles** (`formatDate`), default `long`:
 
    | Style     | Pattern         | `2026-11-23`                   |
@@ -53,7 +57,9 @@ and reading the ISO weekday of a date object (`MalagasyDate->isoWeekday()` in PH
 
 5. **Reading dates** (`parseDate`): any style of rule 4, so every date `formatDate` writes
    reads back: `23 Novambra 2026`, `23/11/2026` → `{ year: 2026, month: 11, day: 23 }`. Case and
-   spacing do not matter, and day and month may have one digit (`5/7/2026`). A `full` date
+   spacing do not matter, and day and month may have one digit (`5/7/2026`). In the `numeric`
+   style the separator may be `/`, `-` or `.`: `23/11/2026`, `23-11/2026`, `23.11.2026` all read
+   the same (the separators of one date need not match). A `full` date
    must name its own weekday. A day that does not exist is `INVALID_FORMAT`, a year outside
    1–9999 `OUT_OF_RANGE`, text over 64 characters `INVALID_FORMAT`. With a `style`, only that
    style is read. Without one, the styles are tried in the order of rule 4 (`long`, `full`,
@@ -86,8 +92,10 @@ and reading the ISO weekday of a date object (`MalagasyDate->isoWeekday()` in PH
 the minutes in words (rule 3 of number-words) and `minitra`, then the part of the day:
 `14:30` → `amin'ny roa sy telopolo minitra tolakandro`. On the hour nothing follows the hour:
 `14:00` → `amin'ny roa tolakandro`. Every minute is counted; there are no fractions (quarter,
-third, half) and no counting down to the next hour. Input is `HH:MM` text (00:00 to 23:59, the
-hour may have one digit), `{ hour, minute }`, or a port's native time. Other text is
+third, half) and no counting down to the next hour. Input is text, `{ hour, minute }`, or a
+port's native time. Text is `H:MM` or `HH:MM` (00:00 to 23:59), with optional seconds
+(`14:30:45`), or the Malagasy and French way with an `h`: `9h30`, `14h` (case does not
+matter). **Seconds are dropped, never rounded**: `14:30:59` is said as `14:30`. Other text is
 `INVALID_FORMAT`, an hour outside 0–23 or a minute outside 0–59 `OUT_OF_RANGE`.
 
 | Time  | Words                                                  |
@@ -110,7 +118,8 @@ Anything else (no part of the day, other words, the older forms with `sasany`, `
 **Rule 9.** **Date and time** (`spellDateTime`): the date in a style of rule 4 (default `long`),
 then the time in words of rule 7, joined as CLDR joins them (`{date} {time}`):
 `2026-11-23T14:30` → `23 Novambra 2026 amin'ny roa sy telopolo minitra tolakandro`. Input is
-`YYYY-MM-DDTHH:MM` text (a space may replace the `T`), `{ year, month, day, hour, minute }`,
+text of a date of rule 1 and a time of rule 7 (`2026-11-23T14:30`, `2026-11-23 14:30:45`; a
+space may replace the `T`), `{ year, month, day, hour, minute }`,
 or a port's native date and time. The date and the time follow their own rules and errors.
 
 ## Sources
@@ -141,6 +150,11 @@ or a port's native date and time. The date and the time follow their own rules a
 
 ## Recorded decisions
 
+- **Forgiving input (rules 1, 5, 7, 9).** On 2026-12-02 the project lead asked that developers need
+  no cleanup code before calling the library: dates and times as databases and APIs write them are
+  read directly (one-digit month and day, a time after a date, seconds, `9h30`, `-` and `.` in
+  numeric dates). Seconds are dropped and never rounded. A time zone stays an error: it would need
+  a guess about which local time is meant.
 - **Minutes and parts of the day (rule 7).** The source gives `amin'ny` and the hour. On
   2026-11-29 the project lead set the rest, replacing the decision of 2026-11-27: every minute
   is counted as `sy` + the number + `minitra` (no `fahefany`, `fahatelony`, `sasany`, `latsaka`

@@ -26,8 +26,10 @@ nothing.
 1. **Amounts are numbers from 0 up, whole or decimal**, with any number of decimal places: the
    same range as the number-words module. The spec sets no maximum; a port stops at its largest exact
    integer: `Number.MAX_SAFE_INTEGER` (9 007 199 254 740 991) in JavaScript, `PHP_INT_MAX` in PHP
-   for whole amounts and 9 007 199 254 740 991 for decimal ones. Negative amounts and amounts
-   above that limit are `OUT_OF_RANGE`; anything that is not a finite number is `INVALID_TYPE`.
+   for whole amounts and 9 007 199 254 740 991 for decimal ones. Amounts beyond that limit, on
+   either side of 0, are `OUT_OF_RANGE`; anything that is not a finite number is `INVALID_TYPE`.
+   A port also takes its arbitrary-size integer type when it has one (JavaScript `bigint`),
+   read as its exact digits.
    Shared vectors stay within 9 007 199 254 740 991. A decimal amount is the number value in its
    shortest exact decimal form: `1500.50` is `1500.5`. **Every function that takes an amount
    also takes decimal text** (words rule 13: digits, an optional point and decimals, at most

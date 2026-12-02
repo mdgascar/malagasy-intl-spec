@@ -116,16 +116,8 @@
   error: INVALID_FORMAT
   note: 'input is ISO 8601 YYYY-MM-DD'
 - fn: formatDate
-  input: '2026-1-5'
-  error: INVALID_FORMAT
-  note: 'two-digit month and day'
-- fn: formatDate
   input: ''
   error: INVALID_FORMAT
-- fn: formatDate
-  input: '2026-11-23T10:00'
-  error: INVALID_FORMAT
-  note: 'dates only, no time'
 - fn: formatDate
   input: '0000-01-01'
   error: OUT_OF_RANGE
@@ -423,9 +415,6 @@
   input: '24:00'
   error: INVALID_FORMAT
 - fn: spellTime
-  input: '14h30'
-  error: INVALID_FORMAT
-- fn: spellTime
   input: { hour: 24, minute: 0 }
   error: OUT_OF_RANGE
 - fn: spellTime
@@ -518,3 +507,83 @@
   input: '2026-11-23T14:30'
   args: ['weekly']
   error: INVALID_TYPE
+- fn: formatDate
+  input: '2026-1-5'
+  expected: '5 Janoary 2026'
+  note: 'one-digit month and day'
+- fn: formatDate
+  input: '2026-11-23T14:30'
+  expected: '23 Novambra 2026'
+  note: 'a time after the date is ignored'
+- fn: formatDate
+  input: '2026-11-23 14:30:45'
+  expected: '23 Novambra 2026'
+  note: 'a space and seconds are ignored too'
+- fn: formatDate
+  input: '2026-11-23T14:30:00Z'
+  error: INVALID_FORMAT
+  note: 'a time zone is not read: the local date depends on it'
+- fn: formatDate
+  input: '2026-11-23T14:30:00+03:00'
+  error: INVALID_FORMAT
+- fn: formatDate
+  input: '2026-11-23T25:00'
+  error: INVALID_FORMAT
+  note: 'the ignored time must still look like a time'
+- fn: parseDate
+  input: '23-11-2026'
+  expected: { year: 2026, month: 11, day: 23 }
+  note: 'numeric style with dashes'
+- fn: parseDate
+  input: '23.11.2026'
+  expected: { year: 2026, month: 11, day: 23 }
+  note: 'numeric style with dots'
+- fn: parseDate
+  input: '5.7.2026'
+  expected: { year: 2026, month: 7, day: 5 }
+- fn: spellTime
+  input: '14:30:45'
+  expected: "amin'ny roa sy telopolo minitra tolakandro"
+  note: 'seconds are dropped'
+- fn: spellTime
+  input: '14:30:59'
+  expected: "amin'ny roa sy telopolo minitra tolakandro"
+  note: 'seconds are never rounded'
+- fn: spellTime
+  input: '09h30'
+  expected: "amin'ny sivy sy telopolo minitra maraina"
+- fn: spellTime
+  input: '9h30'
+  expected: "amin'ny sivy sy telopolo minitra maraina"
+  note: 'h as the separator'
+- fn: spellTime
+  input: '14h'
+  expected: "amin'ny roa tolakandro"
+  note: 'hour only'
+- fn: spellTime
+  input: '14H30'
+  expected: "amin'ny roa sy telopolo minitra tolakandro"
+  note: 'case does not matter'
+- fn: spellTime
+  input: '14:30:60'
+  error: INVALID_FORMAT
+- fn: spellTime
+  input: '14h60'
+  error: INVALID_FORMAT
+- fn: spellTime
+  input: '25h'
+  error: INVALID_FORMAT
+- fn: spellDateTime
+  input: '2026-11-23T14:30:45'
+  expected: "23 Novambra 2026 amin'ny roa sy telopolo minitra tolakandro"
+  note: 'seconds are dropped'
+- fn: spellDateTime
+  input: '2026-11-23 14h30'
+  expected: "23 Novambra 2026 amin'ny roa sy telopolo minitra tolakandro"
+- fn: spellDateTime
+  input: '2026-1-5T9:05'
+  expected: "5 Janoary 2026 amin'ny sivy sy dimy minitra maraina"
+- fn: spellDateTime
+  input: '2026-11-23T14:30:00Z'
+  error: INVALID_FORMAT
+  note: 'a time zone is not read'

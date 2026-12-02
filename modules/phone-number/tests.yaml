@@ -243,8 +243,13 @@
   error: UNKNOWN_OPERATOR
   note: 21 is not assigned
 - input: 341234567
-  error: INVALID_TYPE
-  note: number, not string
+  expected:
+    e164: '+261341234567'
+    nationalNumber: '341234567'
+    operator: yas
+    type: mobile
+    area: null
+  note: a whole number is its digits (a stored number lost its leading 0)
 - input: null
   error: INVALID_TYPE
 - fn: formatPhone
@@ -296,9 +301,6 @@
   input: ''
   expected: false
 - fn: isValidPhone
-  input: 341234567
-  expected: false
-- fn: isValidPhone
   input: null
   expected: false
 - input: '0341234567                      '
@@ -312,3 +314,37 @@
 - input: '0341234567                       '
   error: INVALID_FORMAT
   note: '33 characters is over the limit'
+- fn: formatPhone
+  input: '+261 (0)34 12 345 67'
+  args: [e164]
+  expected: '+261341234567'
+  note: '(0) after the country code is ignored'
+- fn: formatPhone
+  input: '+261 (0) 34 12 345 67'
+  args: [e164]
+  expected: '+261341234567'
+- fn: formatPhone
+  input: 341234567
+  args: [e164]
+  expected: '+261341234567'
+  note: 'a whole number is its digits: a stored number lost its leading 0'
+- fn: formatPhone
+  input: 261341234567
+  args: [e164]
+  expected: '+261341234567'
+- fn: formatPhone
+  input: 3412345.5
+  args: [e164]
+  error: INVALID_TYPE
+  note: 'only whole numbers'
+- fn: formatPhone
+  input: -341234567
+  args: [e164]
+  error: INVALID_TYPE
+  note: 'a negative number is not a phone number'
+- fn: isValidPhone
+  input: 341234567
+  expected: true
+- fn: isValidPhone
+  input: 31234567
+  expected: false
