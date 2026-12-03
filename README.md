@@ -60,7 +60,7 @@ is `INVALID_TYPE` in JavaScript; PHP types make it impossible. Decided on 2026-1
 ## Implementations
 
 Docs for every module, and a playground that runs each port live in the browser:
-**[mdgascar.github.io/malagasy-intl-docs](https://mdgascar.github.io/malagasy-intl-docs/)**.
+**[mdgascar.github.io/malagasy-docs](https://mdgascar.github.io/malagasy-docs/)**.
 
 | Language   | Repository                                                         | Package                               |
 | ---------- | ------------------------------------------------------------------ | ------------------------------------- |
