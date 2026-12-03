@@ -44,6 +44,9 @@ operators:
       - about: prefix 36
         source: https://www.facebook.com/YasMadagasikara/posts/-vaovao-ao-aminny-yas-madagascar-tonga-ny-pr%C3%A9fixe-036-manampy-ny-034-sy-038-1-00/1405609748336274/
         checked: 2026-11-27
+      - about: prefix 36, confirmed by Yas Madagascar (not Airtel)
+        source: https://www.instagram.com/p/Dcku7MPDLPM/
+        checked: 2026-12-02
   - id: blueline
     name: Blueline
     prefixes: ['39']
