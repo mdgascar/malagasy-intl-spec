@@ -15,7 +15,7 @@ The project must never depend on one person, so roles, access and decisions are 
 ## Decisions
 
 - Small decisions happen in the PR.
-- Structural decisions are written as an ADR in [docs/adr/](docs/adr/) and stay open for
+- Structural decisions are written as an ADR in [docs/adr/](../docs/adr/) and stay open for
   comments for 7 days.
 - Ties are broken by the lead.
 

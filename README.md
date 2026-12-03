@@ -111,7 +111,7 @@ None.
 ## Contributing
 
 You can help without writing code: fix data with a source, or add test vectors. See
-[CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## License
 
