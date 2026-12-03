@@ -85,18 +85,17 @@ nothing.
      formatted amount reads back).
    - **Never a rounded value.** An amount a number value cannot hold exactly (too many decimals,
      or above the port's largest exact integer) is `PRECISION_LOSS`. The option
-     `{ as: 'text' }` gives the exact decimal digits instead: `parseAriary('0,123456789012345678',
-{ as: 'text' })` → `'0.123456789012345678'`.
+     `{ as: 'text' }` gives the exact decimal digits instead.
 5. **In words:** the number in words (see the number-words module) followed by `ariary`:
    `1500` → `dimanjato sy arivo ariary`, `1500.5` → `dimanjato sy arivo faingo dimy ariary`.
    The words `system` option applies (words rule 12): `30 000 000` in the traditional system →
    `telo safatsiroa ariary`. The amount may also be decimal text (words rule 13), read exactly,
-   for amounts too long for a number value: `'2000000000000000.9'` →
-   `roa tapitrisa lavitrisa faingo sivy ariary`. Text that is not plain decimal is
+   for amounts a number value cannot hold: `'1500.25'` →
+   `dimanjato sy arivo faingo dimy amby roapolo ariary`. Text that is not plain decimal is
    `INVALID_FORMAT`.
 6. **Malagasy franc:** 1 Ar = 5 FMG. `fmgToAriary` divides by 5 and `ariaryToFmg` multiplies by
    5, both exactly in decimal: `7501` FMG → `1500.2` Ar, `0.07` Ar → `0.35` FMG (never a
-   binary rounding artefact such as `0.35000000000000003`). Francs may be decimal too. A result
+   binary rounding artefact). Francs may be decimal too. A result
    a number value cannot hold exactly is `PRECISION_LOSS`; `{ as: 'text' }` gives the exact
    digits. `formatFmg` uses the same layout with the symbol `Fmg`.
 
