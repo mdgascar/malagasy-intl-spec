@@ -24,7 +24,7 @@ apply too.
 feat/… fix/… ──squash──▶ dev ──merge──▶ main ──▶ tag vX.Y.Z
 ```
 
-Bump [`VERSION`](VERSION) in the PR that changes the spec. Merging `dev` into `main` tags
+Bump [`VERSION`](../VERSION) in the PR that changes the spec. Merging `dev` into `main` tags
 `v<VERSION>` and creates the GitHub release.
 
 ## Public API rules

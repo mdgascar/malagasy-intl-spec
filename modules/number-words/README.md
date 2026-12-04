@@ -4,7 +4,7 @@ Turns any number from `0` up, whole or decimal, into Malagasy words, as written 
 (official) language, writes ordinals (`fahatelo`, third), and reads the words back into the
 number. The rules have no upper limit; each port stops at its largest exact integer
 (see [Errors](#errors)). Input is a number value, or plain decimal text such as
-`'2000000000000000.9'` when every digit must be exact (rule 13). Digit separators and other
+`'1500.25'` when every digit must be exact (rule 13). Digit separators and other
 notations are not parsed.
 
 ## Public API
@@ -70,8 +70,7 @@ digits of any size.
    `1.05` → `iray faingo aotra dimy`. A whole part of zero is `aotra`: `0.5` → `aotra faingo dimy`.
 10. **The decimals are those of the number value**, in its shortest exact decimal form. A number
     has no trailing zeros (`1.50` is `1.5`), and a whole-valued number has no `faingo` (`1.0` →
-    `iray`). A binary floating-point value reads as it is: `0.1 + 0.2` is
-    `0.30000000000000004`, not `0.3`.
+    `iray`). A binary floating-point value reads as it is.
 11. **Out of scope:** negative numbers (decided by the maintainers on 2026-11-27).
 12. **The traditional system** (option `system: traditional`) gives **every power of ten from
     10³ its own name**. It is not used in everyday writing, but it is attested in learner
@@ -97,12 +96,10 @@ safatsiroa sy telo tsitamboisa sy roa lavitrisa sy iray alinkisa`.
     does), so the system names every integer a number value can hold. Decimals after `faingo`
     are read in the same system (rule 9). **No name exists past 10¹⁸**, so a number of 10¹⁹ or
     more, which only decimal text (rule 13) can reach, is written in the standard system. The
-    whole part and the decimals are each one number here: `'10000000000000000000'` →
-    `folo lavitrisa lavitrisa` in both systems.
+    whole part and the decimals are each one number here.
 
 13. **Decimal text** is read digit by digit, exactly, with no floating-point rounding:
-    `'2000000000000000.9'` → `roa tapitrisa lavitrisa faingo sivy`, where the number
-    `2_000_000_000_000_000.9` is already `2000000000000001` before any port sees it. The text is
+    `'1500.25'` → `dimanjato sy arivo faingo dimy amby roapolo`. The text is
     digits with an optional `.` and decimals: `'12'`, `'1500.25'`. No sign, space, separator,
     exponent, or missing digit on either side of the point (`'.5'`, `'5.'`), and at most 100
     characters (`limits.maxTextLength`). Anything else is `INVALID_FORMAT`. Leading zeros and
